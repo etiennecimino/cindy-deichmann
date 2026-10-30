@@ -1,16 +1,42 @@
 ---
+import Layout from '../layouts/Layout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Cindy Deichmann | Freie Traurednerin">
+	<section class="hero">
+		<p class="label">Freie Traurednerin aus Rostock</p>
+		<h1>Cindy Deichmann</h1>
+		<p>Platzhalter: Ein starker Satz über eure Trauung.</p>
+		<a class="button" href="#kontakt">Trauung anfragen</a>
+	</section>
+
+	<section id="trauung">
+		<h2>Freie Trauung</h2>
+		<ol>
+			<li>Kennenlernen</li>
+			<li>Eure Geschichte</li>
+			<li>Die Rede</li>
+			<li>Eure Zeremonie</li>
+		</ol>
+	</section>
+
+	<section id="buch">
+		<h2>Das Buch</h2>
+		<p>Platzhalter: Cover und Klappentext.</p>
+	</section>
+
+	<section id="kontakt">
+		<h2>Anfrage</h2>
+		<p>Platzhalter: Hier kommt das Formular hin.</p>
+	</section>
+</Layout>
+
+<style>
+	section { padding: 3rem 0; border-bottom: 1px solid #e5e0d8; }
+	section:last-child { border-bottom: none; }
+	.label { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; }
+	h1 { font-size: 2.5rem; line-height: 1.1; margin: 0.5rem 0 1rem; }
+	h2 { margin-bottom: 1rem; }
+	ol { padding-left: 1.25rem; }
+	.button { display: inline-block; margin-top: 1.5rem; padding: 0.75rem 1.25rem; background: #2b2622; color: #fbf8f4; text-decoration: none; border-radius: 999px; }
+</style>

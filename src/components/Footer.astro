@@ -1,0 +1,17 @@
+---
+const jahr = new Date().getFullYear();
+---
+
+<footer>
+	<p>© {jahr} Cindy Deichmann</p>
+	<nav>
+		<a href="/impressum">Impressum</a>
+		<a href="/datenschutz">Datenschutz</a>
+	</nav>
+</footer>
+
+<style>
+	footer { display: flex; justify-content: space-between; gap: 1rem; padding: 2rem 1.5rem; border-top: 1px solid #e5e0d8; font-size: 0.875rem; }
+	nav { display: flex; gap: 1.25rem; }
+	a { color: inherit; }
+</style>
