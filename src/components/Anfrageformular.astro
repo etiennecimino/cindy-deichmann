@@ -1,0 +1,55 @@
+<form name="anfrage" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/danke">
+	<p class="intro">
+		Schickt mir euer Datum und euren Ort. Ist der Tag noch frei, lernen wir uns in einem Zoom Gespräch kennen.
+	</p>
+
+	<input type="hidden" name="form-name" value="anfrage" />
+	<p hidden>
+		<label>Nicht ausfüllen: <input name="bot-field" /></label>
+	</p>
+
+	<label>
+		Eure Namen
+		<input name="namen" required autocomplete="name" />
+	</label>
+
+	<label>
+		E-Mail
+		<input name="email" type="email" required autocomplete="email" />
+	</label>
+
+	<div class="zeile">
+		<label>
+			Hochzeitsdatum
+			<input name="datum" type="date" required />
+		</label>
+		<label>
+			Ort der Trauung
+			<input name="ort" required />
+		</label>
+	</div>
+
+	<label>
+		Noch etwas, das ich wissen sollte? (optional)
+		<textarea name="nachricht" rows="3"></textarea>
+	</label>
+
+	<p class="hinweis">
+		Eure Angaben nutze ich nur, um eure Anfrage zu beantworten. Mehr dazu in der
+		<a href="/datenschutz">Datenschutzerklärung</a>.
+	</p>
+
+	<button type="submit">Datum anfragen</button>
+</form>
+
+<style>
+	form { display: grid; gap: 1rem; }
+	.intro { margin-bottom: 0.5rem; }
+	label { display: grid; gap: 0.35rem; font-size: 0.9rem; }
+	input, textarea { font: inherit; padding: 0.7rem 0.8rem; border: 1px solid #d8d1c7; border-radius: 8px; background: #fff; color: inherit; }
+	.zeile { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+	@media (max-width: 560px) { .zeile { grid-template-columns: 1fr; } }
+	.hinweis { font-size: 0.8rem; color: #6b625a; }
+	.hinweis a { color: inherit; }
+	button { justify-self: start; font: inherit; padding: 0.75rem 1.25rem; background: #2b2622; color: #fbf8f4; border: 0; border-radius: 999px; cursor: pointer; }
+</style>

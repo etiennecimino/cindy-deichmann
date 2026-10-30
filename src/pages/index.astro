@@ -1,33 +1,32 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Anfrageformular from '../components/Anfrageformular.astro';
+import { site } from '../data/site';
 ---
 
-<Layout title="Cindy Deichmann | Freie Traurednerin">
+<Layout title={`${site.name} | ${site.rolle}`}>
 	<section class="hero">
-		<p class="label">Freie Traurednerin aus Rostock</p>
-		<h1>Cindy Deichmann</h1>
-		<p>Platzhalter: Ein starker Satz über eure Trauung.</p>
+		<p class="label">{site.rolle} aus {site.ort}</p>
+		<h1>{site.name}</h1>
+		<p>{site.claim}</p>
 		<a class="button" href="#kontakt">Trauung anfragen</a>
 	</section>
 
 	<section id="trauung">
 		<h2>Freie Trauung</h2>
 		<ol>
-			<li>Kennenlernen</li>
-			<li>Eure Geschichte</li>
-			<li>Die Rede</li>
-			<li>Eure Zeremonie</li>
+			{site.schritte.map((schritt) => <li>{schritt}</li>)}
 		</ol>
 	</section>
 
 	<section id="buch">
-		<h2>Das Buch</h2>
-		<p>Platzhalter: Cover und Klappentext.</p>
+		<h2>{site.buch.titel}</h2>
+		<p>{site.buch.text}</p>
 	</section>
 
 	<section id="kontakt">
 		<h2>Anfrage</h2>
-		<p>Platzhalter: Hier kommt das Formular hin.</p>
+		<Anfrageformular />
 	</section>
 </Layout>
 
