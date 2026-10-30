@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../data/site';
+import Platzhalter from './Platzhalter.astro';
+import wohnmobil from '../assets/wohnmobil.jpg';
+
+const b = site.buch;
+const l = site.lesereise;
+---
+
+<section id="buch" class="abschnitt">
+	<div class="wrap roman">
+		<div class="cover">
+			<Platzhalter text="Buchcover in hoher Auflösung" format="2 / 3" />
+		</div>
+
+		<div class="text">
+			<p class="art">{b.art}</p>
+			<h2>{b.titel}</h2>
+			<p class="zitat">{b.zitat}</p>
+			<p>{b.text}</p>
+
+			<dl class="fakten">
+				{b.fakten.map((f) => (
+					<div>
+						<dt>{f.name}</dt>
+						<dd>{f.wert}</dd>
+					</div>
+				))}
+			</dl>
+
+			{b.kaufenLink ? (
+				<a class="knopf" href={b.kaufenLink} rel="noopener">Buch bestellen</a>
+			) : (
+				<Platzhalter text="Link, wo man das Buch kaufen kann" />
+			)}
+		</div>
+	</div>
+
+	<div class="wrap lesereise">
+		<figure>
+			<Image
+				src={wohnmobil}
+				alt="Cindys Wohnmobil mit dem roten Jetzt! Schriftzug und einem QR Code zu den Tourdaten"
+				widths={[480, 800, 1200, 1600]}
+				sizes="(max-width: 820px) 100vw, 60vw"
+			/>
+		</figure>
+		<div class="text">
+			<h3>{l.titel}</h3>
+			<p>{l.text}</p>
+			<a class="knopf" href={l.link} rel="noopener">{l.linkText}</a>
+			<p class="veranstalter">
+				{l.veranstalter} <a href={`mailto:${site.kontakt.email}`}>{site.kontakt.email}</a>.
+			</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	#buch { background: var(--nebel); }
+
+	.roman {
+		display: grid;
+		grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+		gap: clamp(2rem, 6vw, 5rem);
+		align-items: start;
+	}
+	.art { color: var(--leise); font-style: italic; }
+	h2 { margin: 0.25rem 0 1.25rem; }
+	.zitat {
+		margin-bottom: 1.25rem;
+		padding-left: 1rem;
+		font-size: 1.3rem;
+		font-style: italic;
+		line-height: 1.5;
+		border-left: 3px solid var(--beere);
+	}
+	.text > p { max-width: 36em; }
+
+	.fakten {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem 2rem;
+		margin: 2rem 0;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--linie);
+	}
+	dt { font-size: 0.85rem; color: var(--leise); }
+	dd { margin: 0; }
+
+	.lesereise {
+		display: grid;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: center;
+		margin-top: clamp(4rem, 9vw, 6rem);
+	}
+	figure img { width: 100%; border-radius: 3px; }
+	.lesereise h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 400; margin-bottom: 1rem; }
+	.lesereise .knopf { margin-top: 1.5rem; }
+	.veranstalter { margin-top: 1.5rem; font-size: 0.95rem; color: var(--leise); }
+
+	@media (max-width: 820px) {
+		.roman, .lesereise { grid-template-columns: 1fr; }
+		.cover { max-width: 16rem; }
+		.fakten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+</style>

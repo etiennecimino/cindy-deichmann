@@ -1,9 +1,37 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Rechtstext from '../components/Rechtstext.astro';
 import { site } from '../data/site';
+
+const k = site.kontakt;
 ---
 
 <Layout title={`Impressum | ${site.name}`}>
-	<h1>Impressum</h1>
-	<p>Kommt später mit Cindys Daten.</p>
+	<Rechtstext>
+		<h1>Impressum</h1>
+
+		<h2>Angaben gemäß § 5 DDG</h2>
+		<p>
+			{site.name}<br />
+			{site.rolle}<br />
+			{k.strasse}<br />
+			{k.plz} {k.ort}
+		</p>
+
+		<h2>Kontakt</h2>
+		<p>
+			Telefon: <a href={`tel:${k.telefon.replaceAll(' ', '')}`}>{k.telefon}</a><br />
+			E-Mail: <a href={`mailto:${k.email}`}>{k.email}</a>
+		</p>
+
+		{site.umsatzsteuer && (
+			<>
+				<h2>Umsatzsteuer</h2>
+				<p>{site.umsatzsteuer}</p>
+			</>
+		)}
+
+		<h2>Verbraucherstreitbeilegung</h2>
+		<p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+	</Rechtstext>
 </Layout>

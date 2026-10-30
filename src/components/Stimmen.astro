@@ -1,0 +1,37 @@
+---
+import { site } from '../data/site';
+import Platzhalter from './Platzhalter.astro';
+
+const stimmen = site.stimmen;
+const zeigen = stimmen.length > 0 || site.entwurf;
+---
+
+{zeigen && (
+	<section id="stimmen" class="abschnitt wrap">
+		<h2>Was Paare sagen</h2>
+		{stimmen.length > 0 ? (
+			<div class="liste">
+				{stimmen.map((s) => (
+					<figure>
+						<blockquote>{s.text}</blockquote>
+						<figcaption>{s.name}</figcaption>
+					</figure>
+				))}
+			</div>
+		) : (
+			<div class="liste">
+				<Platzhalter text="Stimme eines Paares, mit dessen Erlaubnis" />
+				<Platzhalter text="Stimme eines Paares, mit dessen Erlaubnis" />
+				<Platzhalter text="Stimme eines Paares, mit dessen Erlaubnis" />
+			</div>
+		)}
+	</section>
+)}
+
+<style>
+	h2 { margin-bottom: 2rem; }
+	.liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem 3rem; }
+	figure { margin: 0; }
+	blockquote { font-size: 1.15rem; font-style: italic; line-height: 1.6; }
+	figcaption { margin-top: 0.75rem; color: var(--leise); }
+</style>

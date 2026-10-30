@@ -1,7 +1,5 @@
 ---
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/600.css';
+import '../styles/fonts.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
@@ -20,13 +18,19 @@ const { title, description = `${site.name}, ${site.rolle} aus ${site.ort}` } = A
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
+		{site.entwurf && <meta name="robots" content="noindex" />}
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
+		<link rel="preload" href="/fonts/literata-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 		<title>{title}</title>
 	</head>
 	<body>
+		<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+		{site.entwurf && (
+			<p class="entwurf-banner">Entwurf, Stand {site.stand}. Gestrichelte Flächen sind Platzhalter für Inhalte, die noch fehlen.</p>
+		)}
 		<Header />
-		<main>
+		<main id="inhalt">
 			<slot />
 		</main>
 		<Footer />
@@ -34,25 +38,79 @@ const { title, description = `${site.name}, ${site.rolle} aus ${site.ort}` } = A
 </html>
 
 <style is:global>
-	/* Alle Farben und Schriften an einer Stelle. Für einen neuen Kunden änderst du nur diesen Block. */
+	/* Alle Farben und Schriften an einer Stelle. Für eine neue Kundin änderst du nur diesen Block. */
 	:root {
-		--farbe-text: #2b2622;
-		--farbe-hintergrund: #fbf8f4;
-		--farbe-akzent: #6b8f71;
-		--farbe-leise: #6b625a;
-		--farbe-linie: #e5e0d8;
-		--farbe-rand: #d8d1c7;
-		--schrift-titel: 'Cormorant Garamond', Georgia, serif;
-		--schrift-text: 'Inter', system-ui, sans-serif;
-		--breite: 760px;
-		--radius: 8px;
+		--tinte: #1f2a37;      /* Text, ein dunkles Ostseeblau */
+		--papier: #ffffff;     /* Hintergrund */
+		--nebel: #edf2f4;      /* Flächen, wie Seenebel */
+		--beere: #a51f4a;      /* Akzent, das Rot vom Wohnmobil */
+		--beere-dunkel: #861a3c;
+		--leise: #56616d;      /* Nebentext */
+		--linie: #d6dee3;
+		--schrift: 'Literata', Georgia, serif;
+		--hand: 'Nothing You Could Do', cursive;
+		--breite: 72rem;
+		--rand: clamp(1rem, 4vw, 2rem);
 	}
 
 	* { box-sizing: border-box; margin: 0; }
-	html { scroll-behavior: smooth; }
-	body { font-family: var(--schrift-text); line-height: 1.6; color: var(--farbe-text); background: var(--farbe-hintergrund); }
-	h1, h2, h3 { font-family: var(--schrift-titel); font-weight: 500; line-height: 1.15; }
-	main { max-width: var(--breite); margin: 0 auto; padding: 3rem 1.5rem; }
-	a { color: var(--farbe-akzent); }
-	[id] { scroll-margin-top: 1.5rem; }
+	html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+	body {
+		font-family: var(--schrift);
+		font-size: 1.0625rem;
+		line-height: 1.7;
+		color: var(--tinte);
+		background: var(--papier);
+		text-rendering: optimizeLegibility;
+	}
+	h1, h2, h3 { font-weight: 400; line-height: 1.15; text-wrap: balance; }
+	h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); letter-spacing: -0.01em; }
+	h3 { font-size: 1.25rem; font-weight: 600; }
+	p { text-wrap: pretty; }
+	img { display: block; max-width: 100%; height: auto; }
+	a { color: var(--beere); text-underline-offset: 0.2em; }
+	a:hover { color: var(--beere-dunkel); }
+	:focus-visible { outline: 2px solid var(--beere); outline-offset: 3px; }
+	[id] { scroll-margin-top: 1rem; }
+
+	.wrap { max-width: var(--breite); margin-inline: auto; padding-inline: var(--rand); }
+	.abschnitt { padding-block: clamp(4rem, 9vw, 7rem); }
+	.schmal { max-width: 46rem; margin-inline: auto; padding: clamp(3rem, 7vw, 5rem) var(--rand); }
+
+	.knopf {
+		display: inline-block;
+		padding: 0.8rem 1.4rem;
+		font: inherit;
+		font-weight: 600;
+		font-size: 1rem;
+		line-height: 1.2;
+		color: var(--papier);
+		background: var(--beere);
+		border: 0;
+		border-radius: 3px;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	.knopf:hover { background: var(--beere-dunkel); color: var(--papier); }
+
+	.sr-only {
+		position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+		overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+	}
+	.sprung { position: absolute; left: 1rem; top: -4rem; background: var(--tinte); color: var(--papier); padding: 0.5rem 1rem; z-index: 10; }
+	.sprung:focus { top: 1rem; }
+
+	.entwurf-banner {
+		padding: 0.5rem var(--rand);
+		font-size: 0.85rem;
+		line-height: 1.4;
+		text-align: center;
+		color: var(--papier);
+		background: var(--tinte);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html { scroll-behavior: auto; }
+		*, *::before, *::after { animation: none !important; transition: none !important; }
+	}
 </style>

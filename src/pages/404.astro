@@ -4,7 +4,14 @@ import { site } from '../data/site';
 ---
 
 <Layout title={`Seite nicht gefunden | ${site.name}`}>
-	<h1>Diese Seite gibt es nicht.</h1>
-	<p>Vielleicht hat sich ein Tippfehler eingeschlichen.</p>
-	<p><a href="/">Zur Startseite</a></p>
+	<div class="schmal">
+		<h1>Diese Seite gibt es nicht.</h1>
+		<p>Vielleicht hat sich ein Tippfehler in der Adresse eingeschlichen.</p>
+		<p><a class="knopf" href="/">Zur Startseite</a></p>
+	</div>
 </Layout>
+
+<style>
+	h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.25rem; }
+	p { margin-bottom: 1.5rem; }
+</style>

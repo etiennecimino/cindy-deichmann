@@ -1,0 +1,93 @@
+---
+import { site } from '../data/site';
+import Platzhalter from './Platzhalter.astro';
+
+const h = site.hero;
+---
+
+<section class="hero wrap">
+	<div class="rede">
+		<h1>
+			<span class="anrede">{h.anrede}</span>
+			<span class="zeile">{h.satzAnfang}</span>
+			<span class="zeile namen" aria-hidden="true"><span class="luecke"></span> und <span class="luecke zweite"></span>.</span>
+			<span class="sr-only">euch beide.</span>
+		</h1>
+		<p class="notiz" aria-hidden="true">{h.notiz}</p>
+
+		<p class="einleitung">{h.einleitung}</p>
+
+		<div class="aktionen">
+			<a class="knopf" href="#anfrage">Datum anfragen</a>
+			<a href="#trauung">So läuft es ab</a>
+		</div>
+	</div>
+
+	<div class="bild">
+		<Platzhalter text="Porträt von Cindy, am besten bei einer Trauung" format="4 / 5" />
+	</div>
+</section>
+
+<style>
+	.hero {
+		display: grid;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+		gap: clamp(2rem, 6vw, 5rem);
+		align-items: center;
+		padding-block: clamp(3rem, 8vw, 6.5rem);
+	}
+
+	h1 {
+		font-size: clamp(2.4rem, 5.6vw, 4.4rem);
+		line-height: 1.12;
+		letter-spacing: -0.015em;
+		text-wrap: initial;
+	}
+	.zeile { display: block; }
+	.namen { white-space: nowrap; }
+	.anrede {
+		display: block;
+		margin-bottom: 0.15em;
+		font-size: 0.55em;
+		font-style: italic;
+		color: var(--leise);
+	}
+
+	/* Die zwei Lücken, in denen bei der Trauung eure Namen stehen */
+	.luecke {
+		display: inline-block;
+		width: 3.4em;
+		height: 0.75em;
+		border-bottom: 3px solid var(--beere);
+		transform-origin: left;
+		animation: ziehen 700ms cubic-bezier(0.3, 0.7, 0.2, 1) 300ms both;
+	}
+	.luecke.zweite { animation-delay: 750ms; }
+
+	.notiz {
+		margin-top: 0.75rem;
+		font-family: var(--hand);
+		font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+		line-height: 1.3;
+		color: var(--beere);
+		transform: rotate(-2deg);
+		transform-origin: left;
+		animation: auftauchen 600ms ease-out 1400ms both;
+	}
+
+	.einleitung {
+		max-width: 34em;
+		margin-top: clamp(1.75rem, 4vw, 2.5rem);
+		font-size: 1.15rem;
+	}
+
+	.aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
+
+	@keyframes ziehen { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+	@keyframes auftauchen { from { opacity: 0; } to { opacity: 1; } }
+
+	@media (max-width: 820px) {
+		.hero { grid-template-columns: 1fr; }
+		.bild { max-width: 22rem; }
+	}
+</style>

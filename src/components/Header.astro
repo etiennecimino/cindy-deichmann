@@ -2,24 +2,32 @@
 import { site } from '../data/site';
 ---
 
-<header>
-	<a href="/" class="logo">{site.name}</a>
-	<nav>
+<header class="wrap">
+	<a href="/" class="name">{site.name}</a>
+	<nav aria-label="Hauptmenü">
 		<a href="/#trauung">Freie Trauung</a>
+		<a href="/#ueber-mich">Über mich</a>
 		<a href="/#buch">Buch</a>
-		<a href="/#kontakt">Anfrage</a>
+		<a href="/#anfrage" class="knopf">Datum anfragen</a>
 	</nav>
 </header>
 
 <style>
-	header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--farbe-linie); }
-	.logo { font-family: var(--schrift-titel); font-size: 1.4rem; text-decoration: none; color: inherit; }
-	nav { display: flex; gap: 1.25rem; }
-	nav a { color: inherit; text-decoration: none; }
-	nav a:hover { color: var(--farbe-akzent); }
+	header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem 2rem;
+		padding-block: 1.25rem;
+	}
+	.name { font-size: 1.35rem; color: inherit; text-decoration: none; }
+	nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.75rem; font-size: 0.98rem; }
+	nav a:not(.knopf) { color: inherit; text-decoration: none; }
+	nav a:not(.knopf):hover { color: var(--beere); }
+	nav .knopf { padding: 0.55rem 1rem; }
 
-	@media (max-width: 560px) {
-		header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
-		nav { gap: 1rem; font-size: 0.95rem; }
+	@media (max-width: 760px) {
+		header { flex-direction: column; align-items: flex-start; }
+		nav { gap: 0.5rem 1.25rem; }
 	}
 </style>

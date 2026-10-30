@@ -4,15 +4,20 @@ const jahr = new Date().getFullYear();
 ---
 
 <footer>
-	<p>© {jahr} {site.name}</p>
-	<nav>
-		<a href="/impressum">Impressum</a>
-		<a href="/datenschutz">Datenschutz</a>
-	</nav>
+	<div class="wrap">
+		<p>© {jahr} {site.name}</p>
+		<nav aria-label="Rechtliches und Links">
+			{site.instagram && <a href={site.instagram} rel="noopener">Instagram zum Buch</a>}
+			<a href="/impressum">Impressum</a>
+			<a href="/datenschutz">Datenschutz</a>
+		</nav>
+	</div>
 </footer>
 
 <style>
-	footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 2rem 1.5rem; border-top: 1px solid var(--farbe-linie); font-size: 0.875rem; color: var(--farbe-leise); }
-	nav { display: flex; gap: 1.25rem; }
+	footer { border-top: 1px solid var(--linie); font-size: 0.9rem; color: var(--leise); }
+	.wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; padding-block: 2rem; }
+	nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 	a { color: inherit; }
+	a:hover { color: var(--beere); }
 </style>
