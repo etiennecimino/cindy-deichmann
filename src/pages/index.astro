@@ -31,11 +31,13 @@ import { site } from '../data/site';
 </Layout>
 
 <style>
-	section { padding: 3rem 0; border-bottom: 1px solid #e5e0d8; }
+	section { padding: 3rem 0; border-bottom: 1px solid var(--farbe-linie); }
 	section:last-child { border-bottom: none; }
-	.label { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; }
-	h1 { font-size: 2.5rem; line-height: 1.1; margin: 0.5rem 0 1rem; }
-	h2 { margin-bottom: 1rem; }
+	.label { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75rem; color: var(--farbe-akzent); }
+	h1 { font-size: clamp(2.6rem, 8vw, 4rem); margin: 0.5rem 0 1rem; }
+	h2 { font-size: 2rem; margin-bottom: 1rem; }
 	ol { padding-left: 1.25rem; }
-	.button { display: inline-block; margin-top: 1.5rem; padding: 0.75rem 1.25rem; background: #2b2622; color: #fbf8f4; text-decoration: none; border-radius: 999px; }
+	li { margin-bottom: 0.35rem; }
+	.button { display: inline-block; margin-top: 1.5rem; padding: 0.75rem 1.4rem; font-weight: 600; background: var(--farbe-text); color: var(--farbe-hintergrund); text-decoration: none; border-radius: 999px; }
+	.button:hover { background: var(--farbe-akzent); }
 </style>

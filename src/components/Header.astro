@@ -1,15 +1,25 @@
+---
+import { site } from '../data/site';
+---
+
 <header>
-	<a href="/" class="logo">Cindy Deichmann</a>
+	<a href="/" class="logo">{site.name}</a>
 	<nav>
 		<a href="/#trauung">Freie Trauung</a>
 		<a href="/#buch">Buch</a>
-		<a href="/#kontakt">Kontakt</a>
+		<a href="/#kontakt">Anfrage</a>
 	</nav>
 </header>
 
 <style>
-	header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem; border-bottom: 1px solid #e5e0d8; }
-	.logo { font-weight: 600; text-decoration: none; color: inherit; }
+	header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--farbe-linie); }
+	.logo { font-family: var(--schrift-titel); font-size: 1.4rem; text-decoration: none; color: inherit; }
 	nav { display: flex; gap: 1.25rem; }
 	nav a { color: inherit; text-decoration: none; }
+	nav a:hover { color: var(--farbe-akzent); }
+
+	@media (max-width: 560px) {
+		header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+		nav { gap: 1rem; font-size: 0.95rem; }
+	}
 </style>

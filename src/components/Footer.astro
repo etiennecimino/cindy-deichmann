@@ -1,9 +1,10 @@
 ---
+import { site } from '../data/site';
 const jahr = new Date().getFullYear();
 ---
 
 <footer>
-	<p>© {jahr} Cindy Deichmann</p>
+	<p>© {jahr} {site.name}</p>
 	<nav>
 		<a href="/impressum">Impressum</a>
 		<a href="/datenschutz">Datenschutz</a>
@@ -11,7 +12,7 @@ const jahr = new Date().getFullYear();
 </footer>
 
 <style>
-	footer { display: flex; justify-content: space-between; gap: 1rem; padding: 2rem 1.5rem; border-top: 1px solid #e5e0d8; font-size: 0.875rem; }
+	footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 2rem 1.5rem; border-top: 1px solid var(--farbe-linie); font-size: 0.875rem; color: var(--farbe-leise); }
 	nav { display: flex; gap: 1.25rem; }
 	a { color: inherit; }
 </style>

@@ -1,13 +1,17 @@
 ---
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/600.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
 
 interface Props {
 	title: string;
 	description?: string;
 }
 
-const { title, description = 'Cindy Deichmann, freie Traurednerin aus Rostock' } = Astro.props;
+const { title, description = `${site.name}, ${site.rolle} aus ${site.ort}` } = Astro.props;
 ---
 
 <!doctype html>
@@ -30,7 +34,25 @@ const { title, description = 'Cindy Deichmann, freie Traurednerin aus Rostock' }
 </html>
 
 <style is:global>
+	/* Alle Farben und Schriften an einer Stelle. Für einen neuen Kunden änderst du nur diesen Block. */
+	:root {
+		--farbe-text: #2b2622;
+		--farbe-hintergrund: #fbf8f4;
+		--farbe-akzent: #6b8f71;
+		--farbe-leise: #6b625a;
+		--farbe-linie: #e5e0d8;
+		--farbe-rand: #d8d1c7;
+		--schrift-titel: 'Cormorant Garamond', Georgia, serif;
+		--schrift-text: 'Inter', system-ui, sans-serif;
+		--breite: 760px;
+		--radius: 8px;
+	}
+
 	* { box-sizing: border-box; margin: 0; }
-	body { font-family: system-ui, sans-serif; line-height: 1.6; color: #2b2622; background: #fbf8f4; }
-	main { max-width: 760px; margin: 0 auto; padding: 3rem 1.5rem; }
+	html { scroll-behavior: smooth; }
+	body { font-family: var(--schrift-text); line-height: 1.6; color: var(--farbe-text); background: var(--farbe-hintergrund); }
+	h1, h2, h3 { font-family: var(--schrift-titel); font-weight: 500; line-height: 1.15; }
+	main { max-width: var(--breite); margin: 0 auto; padding: 3rem 1.5rem; }
+	a { color: var(--farbe-akzent); }
+	[id] { scroll-margin-top: 1.5rem; }
 </style>

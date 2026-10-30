@@ -46,10 +46,12 @@
 	form { display: grid; gap: 1rem; }
 	.intro { margin-bottom: 0.5rem; }
 	label { display: grid; gap: 0.35rem; font-size: 0.9rem; }
-	input, textarea { font: inherit; padding: 0.7rem 0.8rem; border: 1px solid #d8d1c7; border-radius: 8px; background: #fff; color: inherit; }
+	input, textarea { font: inherit; padding: 0.7rem 0.8rem; border: 1px solid var(--farbe-rand); border-radius: var(--radius); background: #fff; color: inherit; }
+	input:focus, textarea:focus { outline: 2px solid var(--farbe-akzent); outline-offset: 1px; border-color: transparent; }
 	.zeile { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 	@media (max-width: 560px) { .zeile { grid-template-columns: 1fr; } }
-	.hinweis { font-size: 0.8rem; color: #6b625a; }
+	.hinweis { font-size: 0.8rem; color: var(--farbe-leise); }
 	.hinweis a { color: inherit; }
-	button { justify-self: start; font: inherit; padding: 0.75rem 1.25rem; background: #2b2622; color: #fbf8f4; border: 0; border-radius: 999px; cursor: pointer; }
+	button { justify-self: start; font: inherit; font-weight: 600; padding: 0.75rem 1.4rem; background: var(--farbe-text); color: var(--farbe-hintergrund); border: 0; border-radius: 999px; cursor: pointer; }
+	button:hover { background: var(--farbe-akzent); }
 </style>
