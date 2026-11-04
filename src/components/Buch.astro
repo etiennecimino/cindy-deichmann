@@ -11,7 +11,7 @@ const l = site.lesereise;
 <section id="buch" class="abschnitt">
 	<div class="wrap roman">
 		<div class="cover">
-			<Platzhalter text="Buchcover in hoher Auflösung" format="2 / 3" />
+			<Image src={b.cover.src} alt={b.cover.alt} widths={[320, 480, 720]} sizes="(max-width: 820px) 16rem, 28vw" />
 		</div>
 
 		<div class="text">
@@ -74,9 +74,10 @@ const l = site.lesereise;
 		font-size: 1.3rem;
 		font-style: italic;
 		line-height: 1.5;
-		border-left: 3px solid var(--beere);
+		border-left: 3px solid var(--pink);
 	}
 	.text > p { max-width: 36em; }
+	.cover img { width: 100%; border-radius: 2px; box-shadow: 0 1rem 2.5rem -1rem rgb(31 42 55 / 0.45); }
 
 	.fakten {
 		display: grid;

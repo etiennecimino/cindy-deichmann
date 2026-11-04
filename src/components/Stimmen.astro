@@ -7,31 +7,37 @@ const zeigen = stimmen.length > 0 || site.entwurf;
 ---
 
 {zeigen && (
-	<section id="stimmen" class="abschnitt wrap">
-		<h2>Was Paare sagen</h2>
-		{stimmen.length > 0 ? (
+	<section id="stimmen" class="abschnitt">
+		<div class="wrap">
+			<h2>{site.stimmenTitel}</h2>
 			<div class="liste">
 				{stimmen.map((s) => (
 					<figure>
-						<blockquote>{s.text}</blockquote>
-						<figcaption>{s.name}</figcaption>
+						<blockquote>„{s.text}“</blockquote>
+						<figcaption>
+							<span class="name">{s.name}</span>
+							<span class="rolle">{s.rolle}</span>
+						</figcaption>
 					</figure>
 				))}
 			</div>
-		) : (
-			<div class="liste">
-				<Platzhalter text="Stimme eines Paares, mit dessen Erlaubnis" />
-				<Platzhalter text="Stimme eines Paares, mit dessen Erlaubnis" />
-				<Platzhalter text="Stimme eines Paares, mit dessen Erlaubnis" />
-			</div>
-		)}
+			{site.googleBewertungen ? (
+				<p class="mehr"><a href={site.googleBewertungen} rel="noopener">Alle Bewertungen auf Google</a></p>
+			) : (
+				<div class="mehr"><Platzhalter text="Link zu Cindys Google Bewertungen" /></div>
+			)}
+		</div>
 	</section>
 )}
 
 <style>
-	h2 { margin-bottom: 2rem; }
-	.liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem 3rem; }
-	figure { margin: 0; }
-	blockquote { font-size: 1.15rem; font-style: italic; line-height: 1.6; }
-	figcaption { margin-top: 0.75rem; color: var(--leise); }
+	h2 { margin-bottom: 2.5rem; }
+	/* Spalten, damit lange und kurze Stimmen ohne Lücken untereinander passen */
+	.liste { columns: 2 22rem; column-gap: 3.5rem; }
+	figure { margin: 0 0 2.5rem; break-inside: avoid; padding-left: 1.25rem; border-left: 3px solid var(--pink); }
+	blockquote { font-size: 1.1rem; font-style: italic; line-height: 1.6; }
+	figcaption { margin-top: 0.75rem; display: flex; flex-direction: column; line-height: 1.4; }
+	.name { font-weight: 600; }
+	.rolle { font-size: 0.9rem; color: var(--leise); }
+	.mehr { max-width: 22rem; }
 </style>

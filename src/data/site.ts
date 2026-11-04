@@ -1,10 +1,22 @@
 // Alle Inhalte der Seite an einer Stelle. Für eine neue Kundin tauschst du diese Datei und die Bilder aus.
 // Alles hier ist ein Entwurf und wird erst nach Cindys Freigabe veröffentlicht.
 
+// Die Fotos liegen in src/assets/fotos. Astro verkleinert sie beim Bauen automatisch.
+// Bei jedem Foto steht der Fotograf. Vor dem Livegang muss Cindy bestätigen, dass Fotografen und Paare einverstanden sind.
+import profil from '../assets/fotos/profil.jpg';
+import bruecke from '../assets/fotos/bruecke.jpg';
+import olivenbaum from '../assets/fotos/olivenbaum.jpg';
+import olivenhain from '../assets/fotos/olivenhain.jpg';
+import pult from '../assets/fotos/pult.jpg';
+import wald from '../assets/fotos/wald.jpg';
+import sonnenblumen from '../assets/fotos/sonnenblumen.jpg';
+import auszug from '../assets/fotos/auszug.jpg';
+import cover from '../assets/cover.jpg';
+
 export const site = {
 	// Auf false setzen, sobald alle Inhalte da sind. Dann verschwinden das Entwurfsbanner und alle Platzhalter.
 	entwurf: true,
-	stand: 'Oktober 2026',
+	stand: 'November 2026',
 
 	name: 'Cindy Deichmann',
 	vorname: 'Cindy',
@@ -14,9 +26,14 @@ export const site = {
 	hero: {
 		anrede: 'Liebe Gäste,',
 		satzAnfang: 'heute geht es um',
-		notiz: 'Hier stehen bald eure Namen.',
+		notiz: 'Hier stehen bald eure Namen.', // Cindy schreibt einen eigenen Satz, der mehr nach ihr klingt
 		einleitung:
 			'Ich bin Cindy, freie Traurednerin aus Rostock. Ich schreibe Traureden ohne Vorlage und ohne Leitfaden, nur aus eurer Geschichte. Für Trauungen in ganz Deutschland und Europa.',
+		bild: {
+			src: profil,
+			alt: 'Cindy im rosa Spitzenkleid unter einem Olivenbaum, in den Händen die Ringe',
+			foto: 'Steffi Jastram photography',
+		},
 	},
 
 	ablauf: {
@@ -40,6 +57,11 @@ export const site = {
 
 	ueberMich: {
 		titel: 'Über mich',
+		bild: {
+			src: bruecke,
+			alt: 'Cindy zwischen Braut und Bräutigam auf einer Holzbrücke',
+			foto: 'Ben Guenter',
+		},
 		absaetze: [
 			'Ich bin Mutter von drei inzwischen erwachsenen Kindern. Als Traurednerin habe ich mich selbstständig gemacht, auch gegen so manchen Einwand, und damit ein neues Leben angefangen.',
 			'Vor Menschen zu stehen und zu reden ist für mich vertrautes Terrain. Mein Ziel ist eine Zeremonie, die weder ihr noch eure Gäste je vergesst.',
@@ -56,8 +78,24 @@ export const site = {
 		gruss: 'Eure Cindy',
 	},
 
+	galerie: {
+		titel: 'Momente aus meinen Trauungen',
+		bilder: [
+			{ src: olivenbaum, alt: 'Cindy hält eine Trauung unter alten Olivenbäumen, das Brautpaar sitzt vor ihr', foto: 'Steffi Jastram photography' },
+			{ src: olivenhain, alt: 'Cindy lacht mit einem Brautpaar im Olivenhain', foto: 'Kubi photography' },
+			{ src: sonnenblumen, alt: 'Ein Brautpaar mit Sonnenblumenstrauß schaut sich verliebt an', foto: 'Rüdiger Heins' },
+			{ src: pult, alt: 'Cindy spricht am Pult, im Vordergrund sitzt das Brautpaar', foto: 'Theatre of reallife' },
+			{ src: wald, alt: 'Freie Trauung auf einer Lichtung im Wald, die Gäste sitzen in Reihen', foto: 'Ben Guenter' },
+			{ src: auszug, alt: 'Das frisch getraute Paar zieht jubelnd aus, die Gäste feiern', foto: 'Steffi Jastram photography' },
+		],
+	},
+
 	buch: {
-		titel: 'Jetzt! Bist du alleine', // Schreibweise mit Cindy klären, auf Facebook steht JETZT! bist du alleine
+		titel: 'Jetzt! bist du allein', // So steht es auf dem gedruckten Cover. Im Waschzettel steht alleine, von Cindy bestätigen lassen
+		cover: {
+			src: cover,
+			alt: 'Buchcover Jetzt! bist du allein. Pinker Hintergrund mit Europakarte, Reiseroute und dem Wohnmobil',
+		},
 		art: 'Mein Roman',
 		zitat: 'Manchmal muss man alles hinter sich lassen, um sich selbst zu begegnen.',
 		text:
@@ -81,8 +119,42 @@ export const site = {
 		veranstalter: 'Ihr möchtet eine Lesung bei euch? Schreibt mir an',
 	},
 
-	// Nur echte Stimmen von Paaren, mit deren Erlaubnis. Beispiel: { text: 'Was das Paar sagt', name: 'Anna und Tom' }
-	stimmen: [] as { text: string; name: string }[],
+	// Echte Google Bewertungen (alle 5 Sterne), lange Texte gekürzt, Kürzungen mit […] markiert.
+	// Nur Vorname und erster Buchstabe vom Nachnamen. Vor dem Livegang mit Cindy klären, ob alle einverstanden sind.
+	stimmenTitel: 'Was andere über meine Trauungen sagen',
+	stimmen: [
+		{
+			text: 'Wir durften diese wunderbare Traurednerin inzwischen dreimal in unserer Familie erleben. Jedes einzelne Mal hat sie unsere Erwartungen nicht nur erfüllt, sondern übertroffen. […] Du siehst die Menschen wirklich und verstehst.',
+			name: 'Michaela B.',
+			rolle: 'Braut 2023, Brautmutter 2025',
+		},
+		{
+			text: 'Cindy hat es geschafft eine Traurede in eine Geschichte zu verwandeln, bei der wir alle gebannt zuhörten, lachen, weinen und schmunzeln konnten. […] Von Anfang bis Ende gibt es diese Rede nur genau ein einziges Mal, nur für uns.',
+			name: 'Ein Brautpaar',
+			rolle: 'Google Bewertung',
+		},
+		{
+			text: 'Eine freie Trauung mit so viel Gefühl und Persönlichkeit erlebt man wirklich nicht oft. […] Als Hochzeitsplanerin war ich besonders beeindruckt von ihrer Präsenz und ihrem Gespür für Emotionen und Timing.',
+			name: 'Jessica S.',
+			rolle: 'Hochzeitsplanerin',
+		},
+		{
+			text: 'Ich war vorab etwas skeptisch, ihr so viel Persönliches über mein Töchterchen zu erzählen, aber unser Gespräch war sofort besonders angenehm. […] Und was dann daraus geworden ist … hat mich sehr bewegt.',
+			name: 'Caroline J.',
+			rolle: 'Brautmutter',
+		},
+		{
+			text: 'Als Hochzeitsfotografen haben wir natürlich schon viele Reden gehört. Diese war wirklich besonders, sie klang eher wie ein Theatermonolog. […] An einer Stelle wurde die Rede sogar von Applaus unterbrochen.',
+			name: 'Natalya R.',
+			rolle: 'Hochzeitsfotografin, aus dem Englischen übersetzt',
+		},
+		{
+			text: 'Cindy hat die Trauung so wundervoll eröffnet, dass alle Gäste Gänsehaut hatten. Wäre ich nicht schon verheiratet, würde ich Cindy bitten die Traurede zu halten.',
+			name: 'Meseret T.',
+			rolle: 'Hochzeitsgast',
+		},
+	] as { text: string; name: string; rolle: string }[],
+	googleBewertungen: '', // Link zu Cindys Google Profil, mit Cindy klären
 
 	anfrage: {
 		titel: 'Ist euer Datum noch frei?',
