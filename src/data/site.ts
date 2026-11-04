@@ -91,7 +91,7 @@ export const site = {
 	},
 
 	buch: {
-		titel: 'Jetzt! bist du allein', // So steht es auf dem gedruckten Cover. Im Waschzettel steht alleine, von Cindy bestätigen lassen
+		titel: 'Jetzt! bist du alleine', // Laut Cindy richtig. Achtung: Cover und Wohnmobil zeigen allein ohne e
 		cover: {
 			src: cover,
 			alt: 'Buchcover Jetzt! bist du allein. Pinker Hintergrund mit Europakarte, Reiseroute und dem Wohnmobil',
@@ -108,7 +108,11 @@ export const site = {
 			{ name: 'ISBN', wert: '978-3-949688-10-2' },
 			{ name: 'Preis', wert: '21,00 €' },
 		],
-		kaufenLink: '', // Wo kann man das Buch kaufen? Mit Cindy klären
+		kaufen: {
+			text: 'Ihr bekommt das Buch in jeder Buchhandlung: einfach mit der ISBN bestellen. Oder ihr bestellt es direkt bei mir, gern auch signiert.',
+			knopf: 'Buch bei mir bestellen',
+			betreff: 'Bestellung Jetzt! bist du alleine',
+		},
 	},
 
 	lesereise: {
@@ -154,7 +158,7 @@ export const site = {
 			rolle: 'Hochzeitsgast',
 		},
 	] as { text: string; name: string; rolle: string }[],
-	googleBewertungen: '', // Link zu Cindys Google Profil, mit Cindy klären
+	googleBewertungen: 'https://www.google.com/maps/place/data=!4m2!3m1!1s0x47ac55c3bb3a8293:0x61b6554e021069ad', // Cindys bestehendes Google Profil "Deine Rednerin - Cindy Deichmann"
 
 	anfrage: {
 		titel: 'Ist euer Datum noch frei?',
@@ -165,14 +169,15 @@ export const site = {
 
 	// Für Impressum und Datenschutz. Alles vor dem Livegang mit Cindy bestätigen.
 	kontakt: {
-		strasse: 'Straße und Hausnummer folgen',
-		plz: 'PLZ',
-		ort: 'Rostock',
+		strasse: 'Bargeshäger Str. 1',
+		plz: '18211',
+		ort: 'Admannshagen-Bargeshagen',
 		telefon: '+49 176 66372923', // aus dem Waschzettel, fragen ob sie diese Nummer zeigen will
 		email: 'deichmann.cindy@web.de', // aus dem Waschzettel
 	},
-	// Nur wenn Cindy Kleinunternehmerin ist. Sonst die Zeile auf '' setzen, dann verschwindet der Abschnitt.
-	umsatzsteuer: 'Kleinunternehmerin gemäß § 19 UStG. Es wird keine Umsatzsteuer berechnet.',
+	// Ins Impressum gehört nur eine Umsatzsteuer Identifikationsnummer, falls Cindy eine hat. Sonst bleibt die Zeile leer.
+	// Beispiel: 'Umsatzsteuer Identifikationsnummer nach § 27a UStG: DE123456789'
+	umsatzsteuer: '',
 	// Zuständig ist das Bundesland, in dem Cindy ihren Sitz hat. Hier Mecklenburg-Vorpommern.
 	aufsicht:
 		'Der Landesbeauftragte für Datenschutz und Informationsfreiheit Mecklenburg-Vorpommern, Lennéstraße 1, Schloss, 19053 Schwerin',

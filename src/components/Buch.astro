@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import { site } from '../data/site';
-import Platzhalter from './Platzhalter.astro';
 import wohnmobil from '../assets/wohnmobil.jpg';
 
 const b = site.buch;
@@ -29,11 +28,8 @@ const l = site.lesereise;
 				))}
 			</dl>
 
-			{b.kaufenLink ? (
-				<a class="knopf" href={b.kaufenLink} rel="noopener">Buch bestellen</a>
-			) : (
-				<Platzhalter text="Link, wo man das Buch kaufen kann" />
-			)}
+			<p class="kaufen">{b.kaufen.text}</p>
+			<a class="knopf" href={`mailto:${site.kontakt.email}?subject=${encodeURIComponent(b.kaufen.betreff)}`}>{b.kaufen.knopf}</a>
 		</div>
 	</div>
 
@@ -77,6 +73,7 @@ const l = site.lesereise;
 		border-left: 3px solid var(--pink);
 	}
 	.text > p { max-width: 36em; }
+	.kaufen { margin-bottom: 1.25rem; }
 	.cover img { width: 100%; border-radius: 2px; box-shadow: 0 1rem 2.5rem -1rem rgb(31 42 55 / 0.45); }
 
 	.fakten {
