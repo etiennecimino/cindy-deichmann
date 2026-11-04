@@ -15,7 +15,7 @@ import cover from '../assets/cover.jpg';
 
 export const site = {
 	// Auf false setzen, sobald alle Inhalte da sind. Dann verschwinden das Entwurfsbanner und alle Platzhalter.
-	entwurf: false,
+	entwurf: true,
 	stand: 'November 2026',
 
 	name: 'Cindy Deichmann',
@@ -109,8 +109,8 @@ export const site = {
 			{ name: 'Preis', wert: '21,00 €' },
 		],
 		kaufen: {
-			text: 'Ihr bekommt das Buch in jeder Buchhandlung: einfach mit der ISBN bestellen. Oder ihr bestellt es direkt bei mir.',
-			knopf: 'Buch bei mir bestellen',
+			text: 'Ihr bekommt das Buch in jeder Buchhandlung: einfach mit der ISBN bestellen.',
+			direkt: 'Oder ihr bestellt es direkt bei mir:', // danach steht die Mailadresse aus kontakt.email
 			betreff: 'Bestellung Jetzt! bist du alleine',
 		},
 	},

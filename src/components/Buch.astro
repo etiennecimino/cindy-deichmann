@@ -28,8 +28,10 @@ const l = site.lesereise;
 				))}
 			</dl>
 
-			<p class="kaufen">{b.kaufen.text}</p>
-			<a class="knopf" href={`mailto:${site.kontakt.email}?subject=${encodeURIComponent(b.kaufen.betreff)}`}>{b.kaufen.knopf}</a>
+			<p class="kaufen">
+				{b.kaufen.text}<br />
+				{b.kaufen.direkt} <a href={`mailto:${site.kontakt.email}?subject=${encodeURIComponent(b.kaufen.betreff)}`}>{site.kontakt.email}</a>
+			</p>
 		</div>
 	</div>
 
