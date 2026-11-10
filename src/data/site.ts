@@ -13,6 +13,16 @@ import sonnenblumen from '../assets/fotos/sonnenblumen.jpg';
 import auszug from '../assets/fotos/auszug.jpg';
 import cover from '../assets/cover.jpg';
 
+// Fotografen: Name so, wie er unter dem Foto stehen soll, und Link zu ihrer Seite (Wunsch der Fotografen).
+// Ohne Link steht nur der Name da. Links nur eintragen, wenn sie von Cindy oder dem Fotografen selbst kommen.
+const fotografen = {
+	steffi: { name: 'Steffi Jastram photography', link: '' },
+	benzelot: { name: 'SirBenzelot', link: 'https://sirbenzelot.com' },
+	kubi: { name: 'Kubi photography', link: 'https://www.kubiphotography.com' },
+	ruediger: { name: 'Rüdiger Heins', link: '' },
+	theatre: { name: 'Theatre of reallife', link: 'https://theatre-of-reallife.com/' },
+};
+
 export const site = {
 	// Auf false setzen, sobald alle Inhalte da sind. Dann verschwinden das Entwurfsbanner und alle Platzhalter.
 	entwurf: true,
@@ -32,7 +42,7 @@ export const site = {
 		bild: {
 			src: profil,
 			alt: 'Cindy im rosa Spitzenkleid unter einem Olivenbaum, in den Händen die Ringe',
-			foto: 'Steffi Jastram photography',
+			foto: fotografen.steffi,
 		},
 	},
 
@@ -60,7 +70,7 @@ export const site = {
 		bild: {
 			src: bruecke,
 			alt: 'Cindy zwischen Braut und Bräutigam auf einer Holzbrücke',
-			foto: 'Ben Guenter',
+			foto: fotografen.benzelot,
 		},
 		absaetze: [
 			'Ich bin Mutter von drei inzwischen erwachsenen Kindern. Als Traurednerin habe ich mich selbstständig gemacht, auch gegen so manchen Einwand, und damit ein neues Leben angefangen.',
@@ -81,17 +91,17 @@ export const site = {
 	galerie: {
 		titel: 'Momente aus meinen Trauungen',
 		bilder: [
-			{ src: olivenbaum, alt: 'Cindy hält eine Trauung unter alten Olivenbäumen, das Brautpaar sitzt vor ihr', foto: 'Steffi Jastram photography' },
-			{ src: olivenhain, alt: 'Cindy lacht mit einem Brautpaar im Olivenhain', foto: 'Kubi photography' },
-			{ src: sonnenblumen, alt: 'Ein Brautpaar mit Sonnenblumenstrauß schaut sich verliebt an', foto: 'Rüdiger Heins' },
-			{ src: pult, alt: 'Cindy spricht am Pult, im Vordergrund sitzt das Brautpaar', foto: 'Theatre of reallife' },
-			{ src: wald, alt: 'Freie Trauung auf einer Lichtung im Wald, die Gäste sitzen in Reihen', foto: 'Ben Guenter' },
-			{ src: auszug, alt: 'Das frisch getraute Paar zieht jubelnd aus, die Gäste feiern', foto: 'Steffi Jastram photography' },
+			{ src: olivenbaum, alt: 'Cindy hält eine Trauung unter alten Olivenbäumen, das Brautpaar sitzt vor ihr', foto: fotografen.steffi },
+			{ src: olivenhain, alt: 'Cindy lacht mit einem Brautpaar im Olivenhain', foto: fotografen.kubi },
+			{ src: sonnenblumen, alt: 'Ein Brautpaar mit Sonnenblumenstrauß schaut sich verliebt an', foto: fotografen.ruediger },
+			{ src: pult, alt: 'Cindy spricht am Pult, im Vordergrund sitzt das Brautpaar', foto: fotografen.theatre },
+			{ src: wald, alt: 'Freie Trauung auf einer Lichtung im Wald, die Gäste sitzen in Reihen', foto: fotografen.benzelot },
+			{ src: auszug, alt: 'Das frisch getraute Paar zieht jubelnd aus, die Gäste feiern', foto: fotografen.steffi },
 		],
 	},
 
 	buch: {
-		titel: 'Jetzt! bist du alleine', // Laut Cindy richtig. Achtung: Cover und Wohnmobil zeigen allein ohne e
+		titel: 'Jetzt! bist du allein', // Wie auf dem Cover, von Cindy am 09.11.2026 bestätigt
 		cover: {
 			src: cover,
 			alt: 'Buchcover Jetzt! bist du allein. Pinker Hintergrund mit Europakarte, Reiseroute und dem Wohnmobil',
@@ -111,7 +121,7 @@ export const site = {
 		kaufen: {
 			text: 'Ihr bekommt das Buch in jeder Buchhandlung: einfach mit der ISBN bestellen.',
 			direkt: 'Oder ihr bestellt es direkt bei mir:', // danach steht die Mailadresse aus kontakt.email
-			betreff: 'Bestellung Jetzt! bist du alleine',
+			betreff: 'Bestellung Jetzt! bist du allein',
 		},
 	},
 

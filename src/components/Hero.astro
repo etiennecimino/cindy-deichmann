@@ -1,6 +1,7 @@
 ---
 import { site } from '../data/site';
 import { Image } from 'astro:assets';
+import Fotograf from './Fotograf.astro';
 
 const h = site.hero;
 ---
@@ -32,7 +33,7 @@ const h = site.hero;
 			loading="eager"
 			fetchpriority="high"
 		/>
-		<figcaption>Foto: {h.bild.foto}</figcaption>
+		<figcaption><Fotograf foto={h.bild.foto} /></figcaption>
 	</figure>
 </section>
 

@@ -1,0 +1,14 @@
+---
+// Zeigt „Foto: Name“ unter einem Bild, mit Link zur Seite des Fotografen, falls eingetragen.
+interface Props {
+	foto: { name: string; link: string };
+}
+const { foto } = Astro.props;
+---
+
+Foto: {foto.link ? <a href={foto.link} rel="noopener">{foto.name}</a> : foto.name}
+
+<style>
+	a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+	a:hover { color: var(--beere); }
+</style>

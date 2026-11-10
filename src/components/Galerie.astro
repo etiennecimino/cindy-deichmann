@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Fotograf from './Fotograf.astro';
 import { site } from '../data/site';
 
 const g = site.galerie;
@@ -11,7 +12,7 @@ const g = site.galerie;
 		{g.bilder.map((bild) => (
 			<figure>
 				<Image src={bild.src} alt={bild.alt} widths={[400, 700, 1000]} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 24rem" />
-				<figcaption>Foto: {bild.foto}</figcaption>
+				<figcaption><Fotograf foto={bild.foto} /></figcaption>
 			</figure>
 		))}
 	</div>
