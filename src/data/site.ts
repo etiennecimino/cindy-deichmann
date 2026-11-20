@@ -33,12 +33,16 @@ export const site = {
 	rolle: 'Freie Traurednerin',
 	ort: 'Rostock',
 
+	// Texte ab hier von Cindy (17.11.2026), Wortlaut von ihr. Korrigiert sind nur Tippfehler und Satzzeichen.
+	slogan: 'weil eure Geschichte RedensWert ist',
+
 	hero: {
-		anrede: 'Liebe Gäste,',
-		satzAnfang: 'heute geht es um',
-		notiz: 'Hier stehen bald eure Namen.', // Cindy schreibt einen eigenen Satz, der mehr nach ihr klingt
+		anrede: ['Liebe', 'lieber'], // davor kommt je eine Lücke für die Namen
+		notiz: 'hier stehen bald eure Namen',
+		moment: { hervor: 'JETZT', rest: 'ist Euer Moment!' },
 		einleitung:
-			'Ich bin Cindy, freie Traurednerin aus Rostock. Ich schreibe Traureden ohne Vorlage und ohne Leitfaden, nur aus eurer Geschichte. Für Trauungen in ganz Deutschland und Europa.',
+			'Ich bin Cindy, freie Traurednerin aus Rostock. Ich liebe Liebesgeschichten. Und ich habe eine ganz besondere Art, euch eure auf eine ganz neue Art und Weise zu erzählen. Nein, ich brauche keine Satzbaukästen. Auch keine KI. Ich brauche nur euch, eure Lieblingsmenschen und ein bisschen Zeit, dann mache ich eure Trauung zu einer magischen Reise von eurem Start in eure gemeinsame Zukunft.',
+		ort: 'Ich bin da, wo ihr heiratet: deutschlandweit und europaweit.',
 		bild: {
 			src: profil,
 			alt: 'Cindy im rosa Spitzenkleid unter einem Olivenbaum, in den Händen die Ringe',
@@ -51,12 +55,13 @@ export const site = {
 		einleitung:
 			'Das erste Gespräch ist kostenlos und unverbindlich, per Videocall. Danach nehme ich mir so viel Zeit, wie eure Geschichte braucht.',
 		schritte: [
-			{ titel: 'Kennenlernen', text: 'Im Videocall erzählt ihr mir von euch und davon, wie sich euer Tag anfühlen soll.' },
-			{ titel: 'Eure Menschen', text: 'Wenn ihr mögt, spreche ich mit Eltern, Trauzeugen und besten Freunden. So höre ich eure Geschichte aus mehr als einer Richtung.' },
-			{ titel: 'Fragebögen und Konzept', text: 'Aus euren Paarfragebögen entsteht das Konzept, auf Wunsch mit einem Motto, um das sich eure Trauung dreht.' },
-			{ titel: 'Traugespräch', text: 'Spätestens vier Wochen vor der Hochzeit legen wir gemeinsam den Ablauf fest, per Videocall oder bei euch vor Ort.' },
-			{ titel: 'Eure Rede', text: 'Ich schreibe eure Rede und gestalte die Zeremonie. Kein Satz darin passt zu einem anderen Paar.' },
+			{ titel: 'Kennenlernen', text: 'Ganz unverbindlich in einem Videocall. Ich erzähle euch, wie ich arbeite und ihr hört einfach in euch hinein, ob ihr mir eure Geschichte anvertrauen wollt.' },
+			{ titel: 'Eure Menschen', text: 'Wenn ich eure Rednerin bin, stellt ihr mir eure Lieblingsmenschen vor: Trauzeugen, Eltern, Geschwister, Freunde, Nachbarn … ich bin neugierig! Ich möchte auch von ihnen hören, wie ihr als Paar seid, schließlich sollen meine Worte auch euch überraschen. Jeder bekommt von mir einen eigenen Fragebogen. Alle haben die Wahl, ob sie ihn ausfüllen oder mit mir sprechen möchten. Ich nehme mir jede Zeit, die es braucht.' },
+			{ titel: 'Fragebögen und Konzept', text: 'Aus den gesammelten Fragebögen entsteht ein Konzept. Und zwar eins, das euch in jedem Fall überraschen wird. Ich gebe eurer Story einen Rahmen, mit dem ihr nicht rechnet, der aber am Ende definitiv nicht passender hätte sein können.' },
+			{ titel: 'Traugespräch', text: 'Etwa 6 Wochen vor eurem großen Tag sehen wir uns nochmal. Im Zoom oder bei euch zu Hause. Wir nehmen uns nochmal viel Zeit, besprechen Organisatorisches und ich hab nochmal ein paar Fragen im Gepäck. Ich hole mir endgültig das Gespür für genau den richtigen Ton.' },
+			{ titel: 'Eure Rede', text: 'Ich schreibe eure Rede und gestalte die Zeremonie. Jeder wird es merken: Das kann ich nur bei euch sagen, denn kein Paar ist wie ihr. Mein Versprechen: Es gibt nichts, was es schon mal woanders gab. Denn eure Liebe ist einzigartig, so wird eure Traurede auch!' },
 		],
+
 		immerDabei: [
 			{ titel: 'Beratung', text: 'zu Ablauf, Dauer, Musik, Eheversprechen und dazu, wie ihr eure Gäste einbindet.' },
 			{ titel: 'Ablaufplan', text: 'für eure Location und alle Dienstleister.' },
@@ -73,17 +78,17 @@ export const site = {
 			foto: fotografen.benzelot,
 		},
 		absaetze: [
-			'Ich bin Mutter von drei inzwischen erwachsenen Kindern. Als Traurednerin habe ich mich selbstständig gemacht, auch gegen so manchen Einwand, und damit ein neues Leben angefangen.',
-			'Vor Menschen zu stehen und zu reden ist für mich vertrautes Terrain. Mein Ziel ist eine Zeremonie, die weder ihr noch eure Gäste je vergesst.',
+			'Ich bin Mutter von 3 inzwischen erwachsenen Kindern. Ich habe es schon als kleines Mädchen geliebt, Menschen mit meinen Worten einen glücklichen Moment zu schenken, irgendwann wurde mir klar, für große Träume ist es nie zu spät. Meine Berufung, Traurednerin zu sein, fand mich und ich ließ mich drauf ein. All in. Ohne doppelten Boden. Verrückt oder einfach angekommen? Macht euch gerne ein eigenes Bild.',
 		],
-		dingeTitel: 'Ein paar Dinge über mich',
+		dingeTitel: 'Ein paar Fakten über mich',
 		dinge: [
-			'Ich habe das Meer in mir.',
-			'Fantasie und Humor sind meine Satzbaumeister.',
-			'Früher Vogel und Nachteule.',
-			'Spontan, furchtlos und abenteuerlustig.',
-			'Kreative Lösungsfinderin.',
-			'Begeisterte Podcasterin bei Cindysnewlife.',
+			'ich habe das Meer in mir',
+			'Fantasie und Humor sind meine Satzbaumeister',
+			'Früher Vogel und Nachteule',
+			'spontan, furchtlos und abenteuerlustig',
+			'kreative Lösungsfinderin',
+			'Wunscherfüllerin beim ASB‑Wünschewagen',
+			'mittlerweile auch Autorin, das nächste Buch ist schon im Entstehen',
 		],
 		gruss: 'Eure Cindy',
 	},

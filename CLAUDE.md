@@ -35,10 +35,13 @@ Diese Datei liest Claude Code bei jedem Start. Sie liegt im Repo, und das Repo w
   * `--beere-dunkel` #9c1d6c Hover
   * `--pink` #d83da5 das Pink vom Buchcover, **nur für Linien und Punkte, nie für Text** (zu wenig Kontrast)
 * Schriften lokal in `public/fonts`: Literata (alles) und Nothing You Could Do (Handschrift, nur für die Notiz im Hero und den Gruß).
-* Hero beginnt wie eine Traurede: „Liebe Gäste, heute geht es um ___ und ___.“ Cindy schreibt noch einen eigenen Satz für die Notiz darunter.
+* Kopf: Name und darunter Cindys Slogan „weil eure Geschichte RedensWert ist“.
+* Hero: „Liebe ___, lieber ___,“ mit Handschrift Notiz „hier stehen bald eure Namen“, darunter die Überschrift „JETZT ist Euer Moment!“ (JETZT in Pink, Bezug zum Buch).
+* Cindy wünscht sich eine geschwungenere Überschriften Schrift. Zur Wahl stehen Literata (jetzt), Fraunces (weich), Cormorant Garamond kursiv, Playfair Display kursiv. Fließtext bleibt Literata.
 
 ## Regeln für Inhalte
 
+* **Cindys Texte sind ihre Texte.** Wortlaut nicht umschreiben, kürzen oder umstellen, keine Stilkritik. Nur echte Tippfehler und Satzzeichen korrigieren und Gedankenstriche ersetzen.
 * Nichts erfinden. Keine ausgedachten Bewertungen, Zahlen oder Zitate. Rezensionen nur echte, gekürzt mit […], Namen nur Vorname und Initial.
 * Nie aufs Repo oder die Seite: Preise aus Cindys altem Exposé, das Wohnmobil Foto mit lesbarem Kennzeichen (nur die unkenntlich gemachte Version `src/assets/wohnmobil.jpg`), Originalfotos in voller Größe, Passwörter.
 * Externe Inhalte (Tourliste, Google, Karten) nur verlinken, nicht einbetten (Cookies, Datenschutz).
@@ -46,8 +49,8 @@ Diese Datei liest Claude Code bei jedem Start. Sie liegt im Repo, und das Repo w
 
 ## Offen vor dem Livegang
 
-* Cindy bestätigt: Erlaubnis der Fotografen und Paare, Schreibweise des Buchtitels, eigener Hero Satz.
-* Fehlt noch: Name und Domain, Adresse fürs Impressum, Link zu ihren Google Bewertungen (`googleBewertungen`), Kaufort fürs Buch, ob die Telefonnummer gezeigt wird, ob sie Kleinunternehmerin ist.
+* Fotografen sind einverstanden und wollen verlinkt werden (Feld `fotografen` in site.ts). Kubi photography verlangt den Link ausdrücklich. Links von Steffi Jastram photography und Rüdiger Heins fehlen noch.
+* Fehlt noch: Name und Domain, ob die Telefonnummer gezeigt wird, ob sie eine USt IdNr oder W IdNr hat, Wahl der Überschriften Schrift.
 * Impressum und Datenschutz mit einem Generator abgleichen, Datenschutz für Videocalls klären.
 * Unbenutzte Pakete `@fontsource/cormorant-garamond` und `@fontsource/inter` entfernen.
 * Livegang: eigenes Netlify Konto für Cindy, Repo öffentlich, `entwurf: false`, Formular Benachrichtigung an ihre Mail, QR Code.

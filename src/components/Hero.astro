@@ -8,15 +8,15 @@ const h = site.hero;
 
 <section class="hero wrap">
 	<div class="rede">
-		<h1>
-			<span class="anrede">{h.anrede}</span>
-			<span class="zeile">{h.satzAnfang}</span>
-			<span class="zeile namen" aria-hidden="true"><span class="luecke"></span> und <span class="luecke zweite"></span>.</span>
-			<span class="sr-only">euch beide.</span>
-		</h1>
+		<p class="namen" aria-hidden="true">
+			<span>{h.anrede[0]} <span class="luecke"></span>,</span>
+			<span>{h.anrede[1]} <span class="luecke zweite"></span>,</span>
+		</p>
 		<p class="notiz" aria-hidden="true">{h.notiz}</p>
+		<h1><span class="hervor">{h.moment.hervor}</span> {h.moment.rest}</h1>
 
 		<p class="einleitung">{h.einleitung}</p>
+		<p class="ort">{h.ort}</p>
 
 		<div class="aktionen">
 			<a class="knopf" href="#anfrage">Datum anfragen</a>
@@ -46,20 +46,18 @@ const h = site.hero;
 		padding-block: clamp(3rem, 8vw, 6.5rem);
 	}
 
+	.namen {
+		font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+		line-height: 1.2;
+		letter-spacing: -0.01em;
+	}
+	.namen > span { display: inline-block; white-space: nowrap; margin-right: 0.25em; }
 	h1 {
+		margin-top: clamp(1.25rem, 3vw, 2rem);
 		font-size: clamp(2.4rem, 5.6vw, 4.4rem);
 		line-height: 1.12;
 		letter-spacing: -0.015em;
 		text-wrap: initial;
-	}
-	.zeile { display: block; }
-	.namen { white-space: nowrap; }
-	.anrede {
-		display: block;
-		margin-bottom: 0.15em;
-		font-size: 0.55em;
-		font-style: italic;
-		color: var(--leise);
 	}
 
 	/* Die zwei Lücken, in denen bei der Trauung eure Namen stehen */
@@ -84,11 +82,14 @@ const h = site.hero;
 		animation: auftauchen 600ms ease-out 1400ms both;
 	}
 
+	.hervor { color: var(--beere); }
+
 	.einleitung {
 		max-width: 34em;
 		margin-top: clamp(1.75rem, 4vw, 2.5rem);
 		font-size: 1.15rem;
 	}
+	.ort { margin-top: 0.75rem; font-style: italic; color: var(--leise); }
 
 	.aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
 
