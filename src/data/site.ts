@@ -37,9 +37,11 @@ export const site = {
 	slogan: 'weil eure Geschichte RedensWert ist',
 
 	hero: {
-		anrede: ['Liebe', 'lieber'], // davor kommt je eine Lücke für die Namen
+		anrede: ['Lieber', 'liebe'], // Reihenfolge laut Cindy (22.11.2026), danach je eine Lücke für die Namen
 		notiz: 'hier stehen bald eure Namen',
 		moment: { hervor: 'JETZT', rest: 'ist Euer Moment!' },
+		// Wechselnde Wörter mit Herzschlag. Vorschlag nach dem Briefing (mutig, Überraschung, einzigartig), Cindy entscheidet die Wörter.
+		wechsel: { vorne: 'Eure Trauung wird', woerter: ['einzigartig.', 'überraschend.', 'mutig.', 'unvergesslich.'] },
 		einleitung:
 			'Ich bin Cindy, freie Traurednerin aus Rostock. Ich liebe Liebesgeschichten. Und ich habe eine ganz besondere Art, euch eure auf eine ganz neue Art und Weise zu erzählen. Nein, ich brauche keine Satzbaukästen. Auch keine KI. Ich brauche nur euch, eure Lieblingsmenschen und ein bisschen Zeit, dann mache ich eure Trauung zu einer magischen Reise von eurem Start in eure gemeinsame Zukunft.',
 		ort: 'Ich bin da, wo ihr heiratet: deutschlandweit und europaweit.',
