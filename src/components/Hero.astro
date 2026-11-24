@@ -8,6 +8,7 @@ const h = site.hero;
 
 <section class="hero wrap">
 	<div class="rede">
+		<p class="rolle">{site.rolle} aus {site.ort}</p>
 		<p class="namen" aria-hidden="true">
 			<span>{h.anrede[0]} <span class="luecke"></span>,</span>
 			<span>{h.anrede[1]} <span class="luecke zweite"></span>,</span>
@@ -49,6 +50,15 @@ const h = site.hero;
 		gap: clamp(2rem, 6vw, 5rem);
 		align-items: center;
 		padding-block: clamp(3rem, 8vw, 6.5rem);
+	}
+
+	.rolle {
+		margin-bottom: 1.25rem;
+		font-size: 0.85rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--leise);
 	}
 
 	/* Beide Namen in einer Zeile, die Schrift wird auf schmalen Bildschirmen kleiner statt umzubrechen */

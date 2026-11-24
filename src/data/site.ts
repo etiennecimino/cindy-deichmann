@@ -23,6 +23,12 @@ const fotografen = {
 	theatre: { name: 'Theatre of reallife', link: 'https://theatre-of-reallife.com/' },
 };
 
+// Textbausteine für die langen Abschnitte:
+// ein Text ist ein normaler Absatz,
+// { hervor: '…' } ist eine hervorgehobene Zeile in der Überschriftenschrift,
+// { link: '…', ziel: '#anfrage' } ist ein Absatz, der als Link zu einem Abschnitt springt.
+export type Block = string | { hervor: string } | { link: string; ziel: string };
+
 export const site = {
 	// Auf false setzen, sobald alle Inhalte da sind. Dann verschwinden das Entwurfsbanner und alle Platzhalter.
 	entwurf: true,
@@ -33,17 +39,16 @@ export const site = {
 	rolle: 'Freie Traurednerin',
 	ort: 'Rostock',
 
-	// Texte ab hier von Cindy (17.11.2026), Wortlaut von ihr. Korrigiert sind nur Tippfehler und Satzzeichen.
+	// Texte ab hier von Cindy, Stand 23.11.2026 (Word Datei „Cindy_Texte_zum_Bearbeiten_1“). Wortlaut von ihr, nicht umschreiben.
 	slogan: 'weil eure Geschichte RedensWert ist',
 
 	hero: {
 		anrede: ['Lieber', 'liebe'], // Reihenfolge laut Cindy (22.11.2026), danach je eine Lücke für die Namen
 		notiz: 'hier stehen bald eure Namen',
-		moment: { hervor: 'JETZT', rest: 'ist Euer Moment!' },
+		moment: { hervor: 'JETZT', rest: 'ist euer Moment!' },
 		// Wechselnde Wörter mit Herzschlag. Vorschlag nach dem Briefing (mutig, Überraschung, einzigartig), Cindy entscheidet die Wörter.
 		wechsel: { vorne: 'Eure Trauung wird', woerter: ['einzigartig.', 'überraschend.', 'mutig.', 'unvergesslich.'] },
-		einleitung:
-			'Ich bin Cindy, freie Traurednerin aus Rostock. Ich liebe Liebesgeschichten. Und ich habe eine ganz besondere Art, euch eure auf eine ganz neue Art und Weise zu erzählen. Nein, ich brauche keine Satzbaukästen. Auch keine KI. Ich brauche nur euch, eure Lieblingsmenschen und ein bisschen Zeit, dann mache ich eure Trauung zu einer magischen Reise von eurem Start in eure gemeinsame Zukunft.',
+		einleitung: 'Keine Trauung von der Stange. Keine Geschichte wie jede andere. Und garantiert keine Rede, die ihr kommen seht!',
 		ort: 'Ich bin da, wo ihr heiratet: deutschlandweit und europaweit.',
 		bild: {
 			src: profil,
@@ -52,17 +57,72 @@ export const site = {
 		},
 	},
 
+	// Fortsetzung des Einstiegs direkt unter dem Startbereich
+	einstieg: [
+		'Ihr habt eure ganz eigene Geschichte geschrieben. Mit großen Gefühlen, kleinen Katastrophen, verrückten Zufällen und all den Momenten, die euch zu dem Paar gemacht haben, das ihr heute seid.',
+		'Und jetzt soll diese Geschichte erzählt werden?',
+		{ hervor: 'Aber bitte nicht irgendwie!' },
+		'Ich bin Cindy. Ich liebe Menschen, ihre Geschichten und die Überraschungen, die das Leben schreibt.',
+		'Ich höre zu. Ich frage nach. Ich entdecke Dinge, die ihr vielleicht selbst längst vergessen habt. Und daraus entsteht etwas, das es nur ein einziges Mal gibt:',
+		{ hervor: 'Eure Trauung. Eure Geschichte. Euer unvergesslicher Moment.' },
+		'Mit Herz, Humor, Tiefgang und garantiert ohne Schubladendenken.',
+		{ hervor: 'Weil eure Geschichte RedensWert ist.' },
+		{ link: 'Neugierig? Dann sollten wir uns kennenlernen!', ziel: '#anfrage' },
+	] as Block[],
+
+	besonders: {
+		vorab: 'Eine freie Trauung? Kann jeder.',
+		titel: 'Eure Geschichte erzählen? Das ist eine andere Nummer!',
+		bloecke: [
+			'Mal ehrlich: Wer braucht schon eine Traurede, bei der die Gäste nach fünf Minuten verstohlen auf die Uhr schauen?',
+			{ hervor: 'Ihr ganz bestimmt nicht!' },
+			'Eure Geschichte hat schließlich alles, was eine gute Geschichte braucht. Überraschende Wendungen, große Gefühle, kleine Dramen, jede Menge Humor und mindestens zwei Hauptdarsteller, die sich irgendwann gedacht haben: „Mit dir könnte das was werden!“',
+			'Und genau da komme ich ins Spiel.',
+			'Ich will nicht nur wissen, wann und wo ihr euch kennengelernt habt. Ich will wissen, was euch zum Lachen bringt. Welche kleinen Macken ihr am anderen liebt. Welche Herausforderungen ihr gemeinsam gemeistert habt. Und welche Geschichten eure Freunde erzählen würden, wenn ihr gerade nicht im Raum wärt.',
+			'Ich höre zu, frage nach und lese auch mal zwischen den Zeilen.',
+			'Dann wird aus euren Erinnerungen eine Geschichte, die selbst euch noch überraschen kann.',
+			'Eine Geschichte, bei der eure Gäste lachen, mitfühlen, vielleicht ein Tränchen verdrücken und am Ende sagen:',
+			{ hervor: '„Das war so typisch für die beiden!“' },
+			'Denn genau darum geht es.',
+			'Nicht um irgendeine schöne Trauung.',
+			{ hervor: 'Sondern um eure.' },
+		] as Block[],
+	},
+
+	// Ablauf: Cindys Text, gegliedert in Schritte. Die Schrittüberschriften sind ihre eigenen Sätze.
 	ablauf: {
-		titel: 'So entsteht eure Trauung',
-		einleitung:
-			'Das erste Gespräch ist kostenlos und unverbindlich, per Videocall. Danach nehme ich mir so viel Zeit, wie eure Geschichte braucht.',
+		titel: 'Und wie wird aus unserer Geschichte eine Trauung?',
+		einleitung: 'Ganz einfach: Wir lernen uns kennen. Und dann wird’s interessant!',
 		schritte: [
-			{ titel: 'Kennenlernen', text: 'Ganz unverbindlich in einem Videocall. Ich erzähle euch, wie ich arbeite und ihr hört einfach in euch hinein, ob ihr mir eure Geschichte anvertrauen wollt.' },
-			{ titel: 'Eure Menschen', text: 'Wenn ich eure Rednerin bin, stellt ihr mir eure Lieblingsmenschen vor: Trauzeugen, Eltern, Geschwister, Freunde, Nachbarn … ich bin neugierig! Ich möchte auch von ihnen hören, wie ihr als Paar seid, schließlich sollen meine Worte auch euch überraschen. Jeder bekommt von mir einen eigenen Fragebogen. Alle haben die Wahl, ob sie ihn ausfüllen oder mit mir sprechen möchten. Ich nehme mir jede Zeit, die es braucht.' },
-			{ titel: 'Fragebögen und Konzept', text: 'Aus den gesammelten Fragebögen entsteht ein Konzept. Und zwar eins, das euch in jedem Fall überraschen wird. Ich gebe eurer Story einen Rahmen, mit dem ihr nicht rechnet, der aber am Ende definitiv nicht passender hätte sein können.' },
-			{ titel: 'Traugespräch', text: 'Etwa 6 Wochen vor eurem großen Tag sehen wir uns nochmal. Im Zoom oder bei euch zu Hause. Wir nehmen uns nochmal viel Zeit, besprechen Organisatorisches und ich hab nochmal ein paar Fragen im Gepäck. Ich hole mir endgültig das Gespür für genau den richtigen Ton.' },
-			{ titel: 'Eure Rede', text: 'Ich schreibe eure Rede und gestalte die Zeremonie. Jeder wird es merken: Das kann ich nur bei euch sagen, denn kein Paar ist wie ihr. Mein Versprechen: Es gibt nichts, was es schon mal woanders gab. Denn eure Liebe ist einzigartig, so wird eure Traurede auch!' },
+			{
+				titel: 'Zuerst beschnuppern wir uns.',
+				text: [
+					'Ganz unverbindlich. Ich erzähle euch, wie ich arbeite. Und wir finden heraus, ob die Chemie stimmt.',
+					'Denn mal ehrlich: Ihr solltet eure Geschichte niemandem anvertrauen, bei dem ihr euch nicht rundum wohlfühlt.',
+				],
+			},
+			{
+				titel: 'Dann wird’s persönlich. Richtig persönlich!',
+				text: [
+					'Ich stelle Fragen. Viele Fragen. Manche sind ganz einfach, andere bringen euch vielleicht zum Grübeln. Und bei einigen werdet ihr euch fragen, was das jetzt eigentlich mit eurer Trauung zu tun hat.',
+					'Vertraut mir. Ich habe einen Plan!',
+					'Ich sammle Erinnerungen, entdecke Zusammenhänge und finde die kleinen Geschichten hinter den großen Ereignissen.',
+				],
+			},
+			{
+				titel: 'Und dann passiert etwas Wunderbares.',
+				text: [
+					'Aus all diesen Puzzleteilen entsteht eure ganz persönliche Traurede.',
+					'Keine Vorlage. Kein Baukasten. Keine austauschbaren Liebessprüche.',
+					'Sondern eine Geschichte voller Leben, Liebe, Humor und Überraschungen.',
+				],
+			},
+			{
+				titel: 'Und am großen Tag?',
+				text: ['Da dürft ihr einfach da sein. Lachen. Weinen. Staunen. Euch anschauen und vielleicht denken: „Woher weiß die das denn jetzt schon wieder?“'],
+			},
 		],
+		schluss: ['Ich kümmere mich um die Worte.', 'Ihr kümmert euch ums Verliebtsein.', 'Deal?'],
 
 		immerDabei: [
 			{ titel: 'Beratung', text: 'zu Ablauf, Dauer, Musik, Eheversprechen und dazu, wie ihr eure Gäste einbindet.' },
@@ -73,15 +133,28 @@ export const site = {
 	},
 
 	ueberMich: {
-		titel: 'Über mich',
+		titel: 'Ach übrigens … ich bin Cindy!',
+		unterzeile: 'Wortverliebt. Menschenbegeistert. Und manchmal eine ziemlich große Überraschung!',
 		bild: {
 			src: bruecke,
 			alt: 'Cindy zwischen Braut und Bräutigam auf einer Holzbrücke',
 			foto: fotografen.benzelot,
 		},
-		absaetze: [
-			'Ich bin Mutter von 3 inzwischen erwachsenen Kindern. Ich habe es schon als kleines Mädchen geliebt, Menschen mit meinen Worten einen glücklichen Moment zu schenken, irgendwann wurde mir klar, für große Träume ist es nie zu spät. Meine Berufung, Traurednerin zu sein, fand mich und ich ließ mich drauf ein. All in. Ohne doppelten Boden. Verrückt oder einfach angekommen? Macht euch gerne ein eigenes Bild.',
-		],
+		bloecke: [
+			'Ich glaube, das Leben schreibt die besten Geschichten. Manchmal romantisch, manchmal chaotisch, manchmal so verrückt, dass man sie sich gar nicht ausdenken könnte.',
+			'Und ich liebe sie alle!',
+			'Ich liebe Menschen, die ihren eigenen Weg gehen. Paare, die über sich selbst lachen können. Geschichten, die nicht immer geradeaus verlaufen. Und diese kleinen Augenblicke, in denen plötzlich etwas ganz Großes steckt.',
+			'Ich bin neugierig. Ich stelle Fragen, bei denen ihr vielleicht erst einmal die Augenbrauen hochzieht.',
+			'Aber keine Sorge: Ich will euch nicht aus der Reserve locken, um euch vorzuführen.',
+			'Ich möchte euch kennenlernen. Wirklich kennenlernen.',
+			'Denn nur dann kann ich eure Geschichte so erzählen, dass sie nicht einfach schön klingt, sondern sich nach euch anfühlt.',
+			'Und ja, ich schreibe auch Bücher. Offenbar reichen mir die Geschichten des echten Lebens noch nicht ganz.',
+			'Aber am allerliebsten stehe ich vor zwei Menschen, die sich entschieden haben, ihren Weg gemeinsam weiterzugehen.',
+			'Und darf ihre Geschichte erzählen.',
+			'Mit Herz. Mit Humor. Mit Haltung. Und immer mit einer ordentlichen Portion Cindy.',
+			{ hervor: 'Denn austauschbar können andere.' },
+		] as Block[],
+		// Liste vom 17.11.2026, im Text vom 23.11. nicht enthalten. Bleibt, bis Cindy etwas anderes sagt.
 		dingeTitel: 'Ein paar Fakten über mich',
 		dinge: [
 			'ich habe das Meer in mir',
@@ -140,6 +213,26 @@ export const site = {
 		veranstalter: 'Ihr möchtet eine Lesung bei euch? Schreibt mir an',
 	},
 
+	ruhepunkt: {
+		titel: 'Und plötzlich wird es ganz still …',
+		bloecke: [
+			'Gerade wurde noch gelacht.',
+			'Vielleicht hat jemand verstohlen eine Träne weggewischt. Vielleicht hat sich jemand vor Lachen kaum noch eingekriegt.',
+			'Und dann ist da plötzlich dieser eine Moment.',
+			{ hervor: 'Ein Blick. Ein Satz. Eine Erinnerung.' },
+			{ hervor: 'Und auf einmal wird es still.' },
+			'Nicht, weil niemand mehr etwas zu sagen hätte.',
+			'Sondern weil gerade alle dasselbe fühlen.',
+			'Das ist es, was ich an freien Trauungen so liebe.',
+			'Diese Augenblicke, die niemand planen kann. Die einfach entstehen, weil Menschen sich wiedererkennen. In einer Geschichte, in einem Gefühl, in einem einzigen Satz.',
+			'Ich kann euch nicht versprechen, dass bei eurer Trauung kein Auge trocken bleibt.',
+			'Ich kann euch auch nicht versprechen, dass niemand laut loslacht, obwohl er eigentlich ganz feierlich sein wollte.',
+			'Aber ich kann euch versprechen, dass ich eure Geschichte mit der Aufmerksamkeit, dem Respekt und der Liebe behandle, die sie verdient.',
+			'Denn am Ende erinnert sich vielleicht nicht jeder an jedes einzelne Wort.',
+			{ hervor: 'Aber daran, wie es sich angefühlt hat.' },
+		] as Block[],
+	},
+
 	// Echte Google Bewertungen (alle 5 Sterne), lange Texte gekürzt, Kürzungen mit […] markiert.
 	// Nur Vorname und erster Buchstabe vom Nachnamen. Vor dem Livegang mit Cindy klären, ob alle einverstanden sind.
 	stimmenTitel: 'Was andere über meine Trauungen sagen',
@@ -178,9 +271,24 @@ export const site = {
 	googleBewertungen: 'https://www.google.com/maps/place/data=!4m2!3m1!1s0x47ac55c3bb3a8293:0x61b6554e021069ad', // Cindys bestehendes Google Profil "Deine Rednerin - Cindy Deichmann"
 
 	anfrage: {
-		titel: 'Ist euer Datum noch frei?',
-		text: 'Schickt mir euer Datum und euren Ort. Ist der Tag noch frei, lernen wir uns in einem kostenlosen Videocall kennen.',
+		titel: 'Genug von mir. Jetzt will ich eure Geschichte hören!',
+		bloecke: [
+			{ hervor: 'Ihr habt bis hierhin gelesen?' },
+			'Dann scheint die Chemie ja schon mal nicht ganz verkehrt zu sein!',
+			'Vielleicht habt ihr beim Lesen geschmunzelt. Vielleicht gedacht: „Die ist ja ein bisschen verrückt!“',
+			'Stimmt. Ein bisschen.',
+			'Aber vor allem bin ich neugierig auf euch!',
+			'Auf eure Geschichte. Eure Pläne. Eure verrückten Ideen. Und auf all das, was eure Liebe so besonders macht.',
+			'Ihr müsst noch nicht wissen, wie eure Trauung aussehen soll. Ihr müsst auch keine perfekten Antworten auf meine Fragen haben.',
+			'Ihr müsst einfach nur ihr selbst sein.',
+			'Den Rest finden wir gemeinsam heraus.',
+			'Also, worauf wartet ihr?',
+			'Schreibt mir. Ruft mich an. Erzählt mir von euch!',
+			'Ich freue mich darauf, euch kennenzulernen.',
+		] as Block[],
+		gruss: 'Eure Cindy',
 	},
+
 
 	instagram: 'https://www.instagram.com/2026_jetzt/', // laut Waschzettel der Account zum Buch
 
@@ -191,6 +299,9 @@ export const site = {
 		ort: 'Admannshagen-Bargeshagen',
 		telefon: '+49 176 66372923', // aus dem Waschzettel, fragen ob sie diese Nummer zeigen will
 		email: 'deichmann.cindy@web.de', // aus dem Waschzettel
+		// Link zu Cindys Calendly Seite (zum Beispiel https://calendly.com/name/kennenlernen). Nur verlinkt, nicht eingebettet: kein Cookie Banner nötig.
+		// Leer: im Entwurf erscheint ein Platzhalter, live wird nichts angezeigt.
+		calendly: '',
 	},
 	// Ins Impressum gehört nur eine Umsatzsteuer Identifikationsnummer, falls Cindy eine hat. Sonst bleibt die Zeile leer.
 	// Beispiel: 'Umsatzsteuer Identifikationsnummer nach § 27a UStG: DE123456789'

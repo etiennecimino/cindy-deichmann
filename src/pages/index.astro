@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
+import Erzaehlung from '../components/Erzaehlung.astro';
 import Ablauf from '../components/Ablauf.astro';
 import UeberMich from '../components/UeberMich.astro';
 import Galerie from '../components/Galerie.astro';
@@ -12,9 +13,12 @@ import { site } from '../data/site';
 
 <Layout title={`${site.name} | ${site.rolle} aus ${site.ort}`}>
 	<Hero />
+	<Erzaehlung bloecke={site.einstieg} variante="mitte" />
+	<Erzaehlung id="besonders" vorab={site.besonders.vorab} titel={site.besonders.titel} bloecke={site.besonders.bloecke} variante="spalten" />
 	<Ablauf />
 	<UeberMich />
 	<Galerie />
+	<Erzaehlung id="still" titel={site.ruhepunkt.titel} bloecke={site.ruhepunkt.bloecke} variante="still" />
 	<Stimmen />
 	<Buch />
 	<Anfrage />

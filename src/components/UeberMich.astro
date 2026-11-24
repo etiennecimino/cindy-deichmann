@@ -2,6 +2,7 @@
 import { site } from '../data/site';
 import { Image } from 'astro:assets';
 import Fotograf from './Fotograf.astro';
+import Bloecke from './Bloecke.astro';
 
 const u = site.ueberMich;
 ---
@@ -14,7 +15,8 @@ const u = site.ueberMich;
 
 	<div class="text">
 		<h2>{u.titel}</h2>
-		{u.absaetze.map((absatz) => <p>{absatz}</p>)}
+		<p class="unterzeile">{u.unterzeile}</p>
+		<Bloecke bloecke={u.bloecke} />
 
 		<h3>{u.dingeTitel}</h3>
 		<ul>
@@ -32,8 +34,9 @@ const u = site.ueberMich;
 		gap: clamp(2rem, 6vw, 5rem);
 		align-items: start;
 	}
-	h2 { margin-bottom: 1.25rem; }
-	.text > p { max-width: 36em; margin-bottom: 1rem; }
+	h2 { margin-bottom: 0.75rem; }
+	.unterzeile { margin-bottom: 1.75rem; font-size: 1.15rem; font-style: italic; color: var(--leise); }
+	.text { max-width: 40em; }
 	h3 { margin: 2rem 0 0.75rem; }
 	ul { list-style: none; padding: 0; columns: 2 16rem; column-gap: 2.5rem; }
 	li { break-inside: avoid; padding: 0.4rem 0 0.4rem 1.1rem; position: relative; }
@@ -47,6 +50,8 @@ const u = site.ueberMich;
 		border-radius: 50%;
 		background: var(--pink);
 	}
+	/* Das Foto läuft beim Scrollen mit, damit neben dem langen Text keine leere Fläche entsteht */
+	.bild { position: sticky; top: 2rem; }
 	.bild img { width: 100%; border-radius: 3px; }
 	figcaption { margin-top: 0.4rem; font-size: 0.8rem; color: var(--leise); }
 	.gruss {
@@ -60,6 +65,7 @@ const u = site.ueberMich;
 
 	@media (max-width: 820px) {
 		#ueber-mich { grid-template-columns: 1fr; }
+		.bild { position: static; }
 		.bild { max-width: 22rem; }
 	}
 </style>

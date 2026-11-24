@@ -1,18 +1,32 @@
 ---
 import { site } from '../data/site';
 import Anfrageformular from './Anfrageformular.astro';
+import Bloecke from './Bloecke.astro';
+import Platzhalter from './Platzhalter.astro';
 
 const a = site.anfrage;
+const k = site.kontakt;
 ---
 
 <section id="anfrage" class="abschnitt">
 	<div class="wrap raster">
 		<div class="kopf">
 			<h2>{a.titel}</h2>
-			<p>{a.text}</p>
-			<p class="direkt">
-				Lieber direkt? <a href={`mailto:${site.kontakt.email}`}>{site.kontakt.email}</a>
-			</p>
+			<Bloecke bloecke={a.bloecke} />
+			<p class="gruss">{a.gruss}</p>
+			<p class="slogan">{site.slogan}</p>
+
+			<div class="direkt">
+				<p>
+					Mail: <a href={`mailto:${k.email}`}>{k.email}</a><br />
+					Telefon: <a href={`tel:${k.telefon.replaceAll(' ', '')}`}>{k.telefon}</a>
+				</p>
+				{k.calendly ? (
+					<a class="knopf hell" href={k.calendly} rel="noopener" target="_blank">Kennenlernen direkt buchen</a>
+				) : (
+					site.entwurf && <Platzhalter text="Knopf zu Cindys Calendly (Link fehlt noch)" />
+				)}
+			</div>
 		</div>
 		<Anfrageformular />
 	</div>
@@ -22,14 +36,30 @@ const a = site.anfrage;
 	#anfrage { border-top: 1px solid var(--linie); }
 	.raster {
 		display: grid;
-		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
 		gap: clamp(2rem, 6vw, 5rem);
 		align-items: start;
 	}
-	.kopf p { margin-top: 1.25rem; max-width: 26em; }
-	.direkt { color: var(--leise); }
+	h2 { margin-bottom: 1.75rem; }
+	/* Das Formular läuft beim Scrollen neben Cindys Text mit */
+	.raster > :global(form) { position: sticky; top: 2rem; }
+	.kopf { max-width: 34em; }
+	.gruss {
+		margin-top: 2rem;
+		font-family: var(--hand);
+		font-size: 1.9rem;
+		line-height: 1.2;
+		color: var(--beere);
+		transform: rotate(-2deg);
+		transform-origin: left;
+	}
+	.slogan { margin-top: 0.5rem; font-style: italic; color: var(--leise); }
+	.direkt { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--linie); display: grid; gap: 1.25rem; justify-items: start; }
+	.knopf.hell { background: transparent; color: var(--beere); border: 2px solid var(--beere); }
+	.knopf.hell:hover { background: var(--beere); color: var(--papier); }
 
 	@media (max-width: 820px) {
 		.raster { grid-template-columns: 1fr; }
+		.raster > :global(form) { position: static; }
 	}
 </style>

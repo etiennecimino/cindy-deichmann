@@ -14,7 +14,7 @@ Diese Datei liest Claude Code bei jedem Start. Sie liegt im Repo, und das Repo w
 
 ## Projekt
 
-* Astro v7, Vorlage minimal. Branch `main`, Git Repo noch nicht auf GitHub.
+* Astro v7, Vorlage minimal. Branch `main`, privates Repo auf GitHub (etiennecimino/cindy-deichmann). Vorschau über Etiennes Netlify: cindy-deichmann-entwurf.netlify.app. Jeder Push baut neu und kostet 15 Netlify Credits, Änderungen deshalb sammeln.
 * Terminal in VS Code ist Command Prompt (PowerShell blockiert npm).
 * Starten: `npm run dev`, dann http://localhost:4321. Vor einem Commit `npm run build` laufen lassen.
 * Hinweise von Astro selbst stehen in `AGENTS.md`.
@@ -23,21 +23,24 @@ Diese Datei liest Claude Code bei jedem Start. Sie liegt im Repo, und das Repo w
 
 * **Alle Inhalte in `src/data/site.ts`** (Serienbrief Prinzip). Texte, Fotos mit Fotograf, Rezensionen, Kontakt. Die Seite soll später als Vorlage für weitere Traurednerinnen dienen, also Inhalte nie fest in Komponenten schreiben.
 * Schalter `entwurf: true` in site.ts zeigt Entwurfsbanner und gestrichelte Platzhalter (`Platzhalter.astro`) und setzt noindex. Vor dem Livegang auf `false`.
-* Startseite (`src/pages/index.astro`): Hero, Ablauf, UeberMich, Galerie, Stimmen, Buch, Anfrage. Weitere Seiten: impressum, datenschutz, danke, 404.
+* Startseite (`src/pages/index.astro`): Hero, Einstieg, Was mich besonders macht, Ablauf, Über mich, Galerie, Ruhepunkt („Und plötzlich wird es ganz still …“), Stimmen, Buch, Anfrage. Weitere Seiten: impressum, datenschutz, danke, 404.
+* Cindys lange Texte stehen in site.ts als Liste von Bausteinen (Typ `Block`): ein Text ist ein Absatz, `{ hervor: '…' }` eine hervorgehobene Zeile, `{ link: '…', ziel: '#anfrage' }` ein Absatz als Sprunglink. Dargestellt von `Bloecke.astro`, die Abschnitte von `Erzaehlung.astro` (Varianten mitte, spalten, still).
+* Der Ablauf ist Cindys Fließtext, gegliedert in vier Schritte. Die Schrittüberschriften sind ihre eigenen Sätze.
+* Calendly: nur als Link (Feld `kontakt.calendly`), nicht eingebettet. Leer zeigt im Entwurf einen Platzhalter.
 * Fotos in `src/assets/fotos`, Cover in `src/assets/cover.jpg`, immer über `<Image>` aus `astro:assets` einbinden. Unter jedem Foto steht der Fotograf („Foto: …“).
 * Formular „anfrage“ über Netlify Forms mit Honeypot, danach `/danke`.
 
 ## Design
 
-* Clean und modern, Cindy mag Pink. Farben als Tokens in `src/layouts/Layout.astro`:
-  * `--tinte` #1f2a37 Text, `--papier` #ffffff, `--nebel` #edf2f4 Flächen
+* Clean und modern, warm statt kühl, Cindy mag Pink, aber nicht pastellig. Farben als Tokens in `src/layouts/Layout.astro`:
+  * `--tinte` #2b2628 warmes Anthrazit für Text, `--papier` #fffaf8 warmes Weiß, `--nebel` #fcedf2 zartes Blush für Flächen, `--leise` #6a5f63 Nebentext
   * `--beere` #c02a8c Pink für Text, Links und Knöpfe (Kontrast geprüft)
   * `--beere-dunkel` #9c1d6c Hover
   * `--pink` #d83da5 das Pink vom Buchcover, **nur für Linien und Punkte, nie für Text** (zu wenig Kontrast)
-* Schriften lokal in `public/fonts`: Literata (alles) und Nothing You Could Do (Handschrift, nur für die Notiz im Hero und den Gruß).
+* Schriften lokal in `public/fonts`: Überschriften **Fraunces** (Token `--titel`, weiche Variante mit `font-variation-settings: 'SOFT' 100`), Fließtext **Nunito Sans** (Token `--schrift`), Handschrift Nothing You Could Do nur für die Notiz im Hero und den Gruß. Die Literata Dateien sind unbenutzt.
 * Kopf: Name und darunter Cindys Slogan „weil eure Geschichte RedensWert ist“.
-* Hero: „Liebe ___, lieber ___,“ mit Handschrift Notiz „hier stehen bald eure Namen“, darunter die Überschrift „JETZT ist Euer Moment!“ (JETZT in Pink, Bezug zum Buch).
-* Cindy wünscht sich eine geschwungenere Überschriften Schrift. Zur Wahl stehen Literata (jetzt), Fraunces (weich), Cormorant Garamond kursiv, Playfair Display kursiv. Fließtext bleibt Literata.
+* Hero: kleine Zeile „Freie Traurednerin aus Rostock“, dann „Lieber ___, liebe ___,“ in einer Zeile (die Lücken bleiben, Cindys Wunsch) mit Handschrift Notiz „hier stehen bald eure Namen“, darunter „JETZT ist euer Moment!“ (JETZT in Pink, Bezug zum Buch).
+* Herzschlag: „♥ Eure Trauung wird …“ mit wechselnden Wörtern (`hero.wechsel` in site.ts). Herz pocht, jedes neue Wort kommt mit Doppelschlag. Bei „Bewegung reduzieren“ keine Animation.
 
 ## Regeln für Inhalte
 
@@ -50,7 +53,6 @@ Diese Datei liest Claude Code bei jedem Start. Sie liegt im Repo, und das Repo w
 ## Offen vor dem Livegang
 
 * Fotografen sind einverstanden und wollen verlinkt werden (Feld `fotografen` in site.ts). Kubi photography verlangt den Link ausdrücklich. Links von Steffi Jastram photography und Rüdiger Heins fehlen noch.
-* Fehlt noch: Name und Domain, ob die Telefonnummer gezeigt wird, ob sie eine USt IdNr oder W IdNr hat, Wahl der Überschriften Schrift.
-* Impressum und Datenschutz mit einem Generator abgleichen, Datenschutz für Videocalls klären.
-* Unbenutzte Pakete `@fontsource/cormorant-garamond` und `@fontsource/inter` entfernen.
+* Fehlt noch: Name und Domain, Calendly Link, ob sie eine USt IdNr oder W IdNr hat. Die Telefonnummer steht im Kontaktbereich, weil Cindy dort „Ruft mich an“ schreibt.
+* Impressum und Datenschutz mit einem Generator abgleichen, Absätze zu Videocall (Zoom) und Calendly ergänzen.
 * Livegang: eigenes Netlify Konto für Cindy, Repo öffentlich, `entwurf: false`, Formular Benachrichtigung an ihre Mail, QR Code.
