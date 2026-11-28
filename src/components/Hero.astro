@@ -16,7 +16,7 @@ const h = site.hero;
 		<p class="notiz" aria-hidden="true">{h.notiz}</p>
 		<h1><span class="hervor">{h.moment.hervor}</span> {h.moment.rest}</h1>
 		<p class="wechsel">
-			<span class="herz" aria-hidden="true">♥</span>
+			<span class="puls" aria-hidden="true"><svg class="ekg" viewBox="0 0 60 20"><polyline pathLength="100" points="0,10 16,10 19,7 22,10 28,10 31,1 34,19 37,10 43,10 47,7 51,10 60,10" /></svg><span class="herz">♥</span></span>
 			{h.wechsel.vorne} <span class="wort" aria-hidden="true" data-woerter={JSON.stringify(h.wechsel.woerter)}>{h.wechsel.woerter[0]}</span>
 			<span class="sr-only">{h.wechsel.woerter.join(' ')}</span>
 		</p>
@@ -112,11 +112,28 @@ const h = site.hero;
 		font-size: clamp(1.3rem, 2.4vw, 1.8rem);
 		line-height: 1.3;
 	}
+	/* EKG Linie: zeichnet sich alle 1,2 Sekunden neu, der Ausschlag trifft genau den Schlag des Herzens */
+	.puls { display: inline-flex; align-items: center; margin-right: 0.3em; vertical-align: -0.1em; }
+	.ekg { width: 3.4em; height: 1.1em; overflow: visible; }
+	.ekg polyline {
+		fill: none;
+		stroke: var(--pink);
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-dasharray: 100;
+		animation: ekg 1.2s linear infinite;
+	}
+	@keyframes ekg {
+		0% { stroke-dashoffset: 100; opacity: 1; }
+		70% { stroke-dashoffset: 0; opacity: 1; }
+		92%, 100% { stroke-dashoffset: 0; opacity: 0; }
+	}
 	.herz {
 		display: inline-block;
-		margin-right: 0.3em;
 		color: var(--pink);
-		animation: herzschlag 1.2s ease-in-out infinite;
+		/* um 0,32 s versetzt, damit das Herz pocht, wenn der Ausschlag der Linie ankommt */
+		animation: herzschlag 1.2s ease-in-out 0.32s infinite;
 	}
 	.wort {
 		display: inline-block;
@@ -133,7 +150,8 @@ const h = site.hero;
 		70% { transform: scale(1); }
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.herz, .wort.schlag { animation: none; }
+		.herz, .wort.schlag, .ekg polyline { animation: none; }
+		.ekg polyline { stroke-dashoffset: 0; }
 	}
 
 	.einleitung {
@@ -164,12 +182,15 @@ const h = site.hero;
 	if (wort && !ruhig) {
 		const woerter: string[] = JSON.parse(wort.dataset.woerter ?? '[]');
 		let i = 0;
-		setInterval(() => {
-			i = (i + 1) % woerter.length;
-			wort.textContent = woerter[i];
-			wort.classList.remove('schlag');
-			void wort.offsetWidth; // Animation neu starten
-			wort.classList.add('schlag');
-		}, 2400);
+		// Kurz versetzt starten, damit das neue Wort genau mit dem Herzschlag pocht
+		setTimeout(() => {
+			setInterval(() => {
+				i = (i + 1) % woerter.length;
+				wort.textContent = woerter[i];
+				wort.classList.remove('schlag');
+				void wort.offsetWidth; // Animation neu starten
+				wort.classList.add('schlag');
+			}, 2400);
+		}, 360);
 	}
 </script>

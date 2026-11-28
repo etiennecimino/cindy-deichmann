@@ -1,0 +1,66 @@
+---
+// Bestellanfrage für Cindys Buch über Netlify Forms. Danach geht es auf /danke-buch.
+import { site } from '../data/site';
+
+const f = site.buch.formular;
+---
+
+<form name="buch" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/danke-buch" class="buchformular">
+	<input type="hidden" name="form-name" value="buch" />
+	<p hidden>
+		<label>Nicht ausfüllen: <input name="bot-field" /></label>
+	</p>
+
+	<div class="zeile">
+		<label>
+			Name
+			<input name="name" required autocomplete="name" />
+		</label>
+		<label>
+			E-Mail
+			<input name="email" type="email" required autocomplete="email" />
+		</label>
+	</div>
+
+	<label>
+		Lieferadresse
+		<textarea name="adresse" rows="3" required autocomplete="street-address"></textarea>
+	</label>
+
+	<div class="zeile">
+		<label>
+			Anzahl
+			<input name="anzahl" type="number" min="1" max="20" value="1" required inputmode="numeric" />
+		</label>
+		<label>
+			{f.signieren} (optional)
+			<input name="signieren" />
+		</label>
+	</div>
+
+	<p class="hinweis">
+		{f.hinweis} Mehr dazu in der <a href="/datenschutz">Datenschutzerklärung</a>.
+	</p>
+
+	<button type="submit" class="knopf">{f.knopf}</button>
+</form>
+
+<style>
+	form { display: grid; gap: 1.1rem; margin-top: 1.25rem; max-width: 36em; }
+	label { display: grid; gap: 0.35rem; font-size: 0.95rem; }
+	input, textarea {
+		font: inherit;
+		padding: 0.7rem 0.8rem;
+		color: inherit;
+		background: var(--papier);
+		border: 1px solid #9d8b91;
+		border-radius: 3px;
+	}
+	input:focus-visible, textarea:focus-visible { outline: 2px solid var(--beere); outline-offset: 1px; border-color: var(--beere); }
+	.zeile { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; align-items: end; }
+	.hinweis { font-size: 0.85rem; color: var(--leise); }
+	.hinweis a { color: inherit; }
+	button { justify-self: start; }
+
+	@media (max-width: 560px) { .zeile { grid-template-columns: 1fr; } }
+</style>

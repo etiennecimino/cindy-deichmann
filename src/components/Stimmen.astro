@@ -26,6 +26,7 @@ const zeigen = stimmen.length > 0 || site.entwurf;
 			) : (
 				<div class="mehr"><Platzhalter text="Link zu Cindys Google Bewertungen" /></div>
 			)}
+			<p class="herkunft">{site.stimmenHinweis}</p>
 		</div>
 	</section>
 )}
@@ -40,4 +41,5 @@ const zeigen = stimmen.length > 0 || site.entwurf;
 	.name { font-weight: 600; }
 	.rolle { font-size: 0.9rem; color: var(--leise); }
 	.mehr { max-width: 22rem; }
+	.herkunft { margin-top: 1rem; max-width: 40em; font-size: 0.85rem; color: var(--leise); }
 </style>

@@ -43,7 +43,7 @@ export const site = {
 	slogan: 'weil eure Geschichte RedensWert ist',
 
 	hero: {
-		anrede: ['Lieber', 'liebe'], // Reihenfolge laut Cindy (22.11.2026), danach je eine Lücke für die Namen
+		anrede: ['Liebe', 'lieber'], // Reihenfolge laut Cindy (26.11.2026), danach je eine Lücke für die Namen
 		notiz: 'hier stehen bald eure Namen',
 		moment: { hervor: 'JETZT', rest: 'ist euer Moment!' },
 		// Wechselnde Wörter mit Herzschlag. Vorschlag nach dem Briefing (mutig, Überraschung, einzigartig), Cindy entscheidet die Wörter.
@@ -200,8 +200,14 @@ export const site = {
 		],
 		kaufen: {
 			text: 'Ihr bekommt das Buch in jeder Buchhandlung: einfach mit der ISBN bestellen.',
-			direkt: 'Oder ihr bestellt es direkt bei mir:', // danach steht die Mailadresse aus kontakt.email
-			betreff: 'Bestellung Jetzt! bist du allein',
+			direkt: 'Oder ihr bestellt es direkt bei mir:',
+		},
+		// Formular für die Bestellung direkt bei Cindy. Es ist eine unverbindliche Anfrage, Cindy meldet sich per Mail.
+		formular: {
+			signieren: 'Für wen darf ich es signieren?', // Cindys Wortlaut
+			hinweis: 'Das ist eine unverbindliche Bestellanfrage. Ich melde mich per Mail bei euch, mit allem Weiteren zu Versand und Bezahlung.',
+			knopf: 'Bestellanfrage senden',
+			danke: 'Danke für eure Bestellanfrage! Ich melde mich per Mail bei euch, mit allem Weiteren zu Versand und Bezahlung.',
 		},
 	},
 
@@ -268,6 +274,8 @@ export const site = {
 			rolle: 'Hochzeitsgast',
 		},
 	] as { text: string; name: string; rolle: string }[],
+	// Hinweis, woher die Bewertungen stammen und ob sie geprüft werden (§ 5b Abs. 3 UWG). Cindy muss den zweiten Satz bestätigen.
+	stimmenHinweis: 'Auszüge aus Google Bewertungen zu meinem Profil „Deine Rednerin“. Alle stammen von Menschen, die bei einer meiner Trauungen dabei waren.',
 	googleBewertungen: 'https://www.google.com/maps/place/data=!4m2!3m1!1s0x47ac55c3bb3a8293:0x61b6554e021069ad', // Cindys bestehendes Google Profil "Deine Rednerin - Cindy Deichmann"
 
 	anfrage: {
@@ -283,7 +291,7 @@ export const site = {
 			'Ihr müsst einfach nur ihr selbst sein.',
 			'Den Rest finden wir gemeinsam heraus.',
 			'Also, worauf wartet ihr?',
-			'Schreibt mir. Ruft mich an. Erzählt mir von euch!',
+			'Schreibt mich an. Ruft mich an. Erzählt mir von euch!',
 			'Ich freue mich darauf, euch kennenzulernen.',
 		] as Block[],
 		gruss: 'Eure Cindy',
@@ -301,7 +309,7 @@ export const site = {
 		email: 'deichmann.cindy@web.de', // aus dem Waschzettel
 		// Link zu Cindys Calendly Seite (zum Beispiel https://calendly.com/name/kennenlernen). Nur verlinkt, nicht eingebettet: kein Cookie Banner nötig.
 		// Leer: im Entwurf erscheint ein Platzhalter, live wird nichts angezeigt.
-		calendly: '',
+		calendly: 'https://calendly.com/ccindy-deichmann/erstes-kennenlernen-mit-cindy-von-trauteam',
 	},
 	// Ins Impressum gehört nur eine Umsatzsteuer Identifikationsnummer, falls Cindy eine hat. Sonst bleibt die Zeile leer.
 	// Beispiel: 'Umsatzsteuer Identifikationsnummer nach § 27a UStG: DE123456789'

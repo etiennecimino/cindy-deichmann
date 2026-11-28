@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { site } from '../data/site';
 import wohnmobil from '../assets/wohnmobil.jpg';
+import BuchFormular from './BuchFormular.astro';
 
 const b = site.buch;
 const l = site.lesereise;
@@ -30,8 +31,9 @@ const l = site.lesereise;
 
 			<p class="kaufen">
 				{b.kaufen.text}<br />
-				{b.kaufen.direkt} <a href={`mailto:${site.kontakt.email}?subject=${encodeURIComponent(b.kaufen.betreff)}`}>{site.kontakt.email}</a>
+				{b.kaufen.direkt}
 			</p>
+			<BuchFormular />
 		</div>
 	</div>
 
