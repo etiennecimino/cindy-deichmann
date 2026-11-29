@@ -216,7 +216,7 @@ export const site = {
 		text: 'Mit dem Jetzt! Wohnmobil fahre ich zu Lesungen in Buchhandlungen, Cafés, Bibliotheken und Kurkliniken. Ich lese, wir kommen ins Gespräch, und danach signiere ich gern euer Buch.',
 		link: 'https://boards.com/a/cSHF4.k6jcjn',
 		linkText: 'Tourdaten und Tickets',
-		veranstalter: 'Ihr möchtet eine Lesung bei euch? Schreibt mir an',
+		veranstalter: 'Ihr möchtet eine Lesung bei euch? Schreibt mich an:',
 	},
 
 	ruhepunkt: {

@@ -16,7 +16,7 @@ const h = site.hero;
 		<p class="notiz" aria-hidden="true">{h.notiz}</p>
 		<h1><span class="hervor">{h.moment.hervor}</span> {h.moment.rest}</h1>
 		<p class="wechsel">
-			<span class="puls" aria-hidden="true"><svg class="ekg" viewBox="0 0 60 20"><polyline pathLength="100" points="0,10 16,10 19,7 22,10 28,10 31,1 34,19 37,10 43,10 47,7 51,10 60,10" /></svg><span class="herz">♥</span></span>
+			<span class="puls" aria-hidden="true"><svg class="ekg" viewBox="0 0 60 20"><polyline pathLength="100" points="0,10 20,10 24,7 28,10 36,10 40,1 44,19 48,10 60,10" /></svg><span class="herz">♥</span></span>
 			{h.wechsel.vorne} <span class="wort" aria-hidden="true" data-woerter={JSON.stringify(h.wechsel.woerter)}>{h.wechsel.woerter[0]}</span>
 			<span class="sr-only">{h.wechsel.woerter.join(' ')}</span>
 		</p>
@@ -104,15 +104,17 @@ const h = site.hero;
 
 	.hervor { color: var(--beere); }
 
-	/* Wechselnde Wörter: jedes neue Wort kommt mit einem Herzschlag (zweimal pochen) */
+	/* Herzschlag: Linie, Herz und Wort laufen im selben Takt (--takt).
+	   Am Anfang jedes Takts kommt die Linie am Herz an, das Herz pocht und das neue Wort ploppt auf.
+	   Danach verblasst die Linie und zeichnet sich bis zum nächsten Schlag neu. */
 	.wechsel {
+		--takt: 3s;
 		margin-top: 0.75rem;
 		font-family: var(--titel);
 		font-variation-settings: 'SOFT' 100;
 		font-size: clamp(1.3rem, 2.4vw, 1.8rem);
 		line-height: 1.3;
 	}
-	/* EKG Linie: zeichnet sich alle 1,2 Sekunden neu, der Ausschlag trifft genau den Schlag des Herzens */
 	.puls { display: inline-flex; align-items: center; margin-right: 0.3em; vertical-align: -0.1em; }
 	.ekg { width: 3.4em; height: 1.1em; overflow: visible; }
 	.ekg polyline {
@@ -122,35 +124,47 @@ const h = site.hero;
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		stroke-dasharray: 100;
-		animation: ekg 1.2s linear infinite;
+		animation: ekg var(--takt) linear infinite;
 	}
 	@keyframes ekg {
-		0% { stroke-dashoffset: 100; opacity: 1; }
-		70% { stroke-dashoffset: 0; opacity: 1; }
-		92%, 100% { stroke-dashoffset: 0; opacity: 0; }
+		0%, 35% { stroke-dashoffset: 0; opacity: 1; }
+		50% { stroke-dashoffset: 0; opacity: 0; }
+		51% { stroke-dashoffset: 100; opacity: 0; }
+		52% { stroke-dashoffset: 100; opacity: 1; }
+		100% { stroke-dashoffset: 0; opacity: 1; }
 	}
 	.herz {
 		display: inline-block;
 		color: var(--pink);
-		/* um 0,32 s versetzt, damit das Herz pocht, wenn der Ausschlag der Linie ankommt */
-		animation: herzschlag 1.2s ease-in-out 0.32s infinite;
+		animation: herz var(--takt) ease-in-out infinite;
+	}
+	@keyframes herz {
+		0% { transform: scale(1); }
+		4% { transform: scale(1.35); }
+		8% { transform: scale(1); }
+		12% { transform: scale(1.18); }
+		18%, 100% { transform: scale(1); }
 	}
 	.wort {
 		display: inline-block;
 		color: var(--beere);
 		font-style: italic;
 		transform-origin: left center;
+		animation: aufploppen var(--takt) ease-out infinite;
 	}
-	.wort.schlag { animation: herzschlag 0.9s ease-out; }
-	@keyframes herzschlag {
-		0%, 100% { transform: scale(1); }
-		14% { transform: scale(1.14); }
-		28% { transform: scale(1); }
-		42% { transform: scale(1.08); }
-		70% { transform: scale(1); }
+	/* Das Wort verschwindet ganz am Ende des Takts, wird getauscht und ploppt mit dem Herzschlag auf */
+	@keyframes aufploppen {
+		0% { transform: scale(0.6); opacity: 0; }
+		5% { transform: scale(1.15); opacity: 1; }
+		10%, 94% { transform: scale(1); opacity: 1; }
+		100% { transform: scale(0.85); opacity: 0; }
+	}
+	@media (max-width: 560px) {
+		/* Auf dem Handy steht das Wort in einer eigenen Zeile, damit nichts springt, wenn lange und kurze Wörter wechseln */
+		.wort { display: block; }
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.herz, .wort.schlag, .ekg polyline { animation: none; }
+		.herz, .wort, .ekg polyline { animation: none; }
 		.ekg polyline { stroke-dashoffset: 0; }
 	}
 
@@ -176,21 +190,16 @@ const h = site.hero;
 </style>
 
 <script>
-	// Wechselt das Wort alle 2,4 Sekunden, also bei jedem zweiten Herzschlag. Bei „Bewegung reduzieren“ bleibt das erste Wort stehen.
+	// Tauscht das Wort genau am Ende jedes Takts, wenn es unsichtbar ist. Die CSS Animation gibt den Takt vor,
+	// deshalb bleiben Linie, Herz und Wort immer synchron. Bei „Bewegung reduzieren“ bleibt das erste Wort stehen.
 	const wort = document.querySelector<HTMLElement>('.wechsel .wort');
 	const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	if (wort && !ruhig) {
 		const woerter: string[] = JSON.parse(wort.dataset.woerter ?? '[]');
 		let i = 0;
-		// Kurz versetzt starten, damit das neue Wort genau mit dem Herzschlag pocht
-		setTimeout(() => {
-			setInterval(() => {
-				i = (i + 1) % woerter.length;
-				wort.textContent = woerter[i];
-				wort.classList.remove('schlag');
-				void wort.offsetWidth; // Animation neu starten
-				wort.classList.add('schlag');
-			}, 2400);
-		}, 360);
+		wort.addEventListener('animationiteration', () => {
+			i = (i + 1) % woerter.length;
+			wort.textContent = woerter[i];
+		});
 	}
 </script>
