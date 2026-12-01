@@ -105,8 +105,8 @@ const h = site.hero;
 	.hervor { color: var(--beere); }
 
 	/* Herzschlag: Linie, Herz und Wort laufen im selben Takt (--takt).
-	   Am Anfang jedes Takts kommt die Linie am Herz an, das Herz pocht und das neue Wort ploppt auf.
-	   Danach verblasst die Linie und zeichnet sich bis zum nächsten Schlag neu. */
+	   Am Anfang jedes Takts kommt die Linie am Herz an, das Herz pocht und das neue Wort schreibt sich
+	   Buchstabe für Buchstabe auf. Danach verblasst die Linie und zeichnet sich bis zum nächsten Schlag neu. */
 	.wechsel {
 		--takt: 3s;
 		margin-top: 0.75rem;
@@ -149,23 +149,33 @@ const h = site.hero;
 		display: inline-block;
 		color: var(--beere);
 		font-style: italic;
-		transform-origin: left center;
-		animation: aufploppen var(--takt) ease-out infinite;
+		animation: takt var(--takt) linear infinite;
 	}
-	/* Das Wort verschwindet ganz am Ende des Takts, wird getauscht und ploppt mit dem Herzschlag auf */
-	@keyframes aufploppen {
-		0% { transform: scale(0.6); opacity: 0; }
-		5% { transform: scale(1.15); opacity: 1; }
-		10%, 94% { transform: scale(1); opacity: 1; }
-		100% { transform: scale(0.85); opacity: 0; }
+	/* Das Wort bleibt fast den ganzen Takt stehen und verschwindet erst ganz am Ende. Dann tauscht das Script es aus. */
+	@keyframes takt {
+		0%, 94% { opacity: 1; }
+		100% { opacity: 0; }
+	}
+	/* Die einzelnen Buchstaben erzeugt das Script. Jeder kommt etwas später als der davor (--i),
+	   so schreibt sich das Wort nach dem Herzschlag von links nach rechts, wie eine Fortsetzung der Linie.
+	   Jeder Buchstabe startet im Pink der Linie und wird dann zur Farbe des Worts. */
+	.wort :global(.b) {
+		opacity: 0;
+		animation: schreiben 260ms ease-out calc(var(--i) * 55ms) forwards;
+	}
+	@keyframes schreiben {
+		from { opacity: 0; color: var(--pink); }
+		60% { opacity: 1; color: var(--pink); }
+		to { opacity: 1; color: var(--beere); }
 	}
 	@media (max-width: 560px) {
 		/* Auf dem Handy steht das Wort in einer eigenen Zeile, damit nichts springt, wenn lange und kurze Wörter wechseln */
 		.wort { display: block; }
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.herz, .wort, .ekg polyline { animation: none; }
+		.herz, .wort, .ekg polyline, .wort :global(.b) { animation: none; }
 		.ekg polyline { stroke-dashoffset: 0; }
+		.wort :global(.b) { opacity: 1; }
 	}
 
 	.einleitung {
@@ -197,9 +207,28 @@ const h = site.hero;
 	if (wort && !ruhig) {
 		const woerter: string[] = JSON.parse(wort.dataset.woerter ?? '[]');
 		let i = 0;
-		wort.addEventListener('animationiteration', () => {
+
+		// Zerlegt ein Wort in einzelne Buchstaben. Jeder bekommt seine Position als --i, daraus macht das CSS die Verzögerung.
+		const schreibe = (text: string) => {
+			const buchstaben = Array.from(text, (zeichen, n) => {
+				const b = document.createElement('span');
+				b.className = 'b';
+				b.style.setProperty('--i', String(n));
+				b.textContent = zeichen;
+				return b;
+			});
+			wort.replaceChildren(...buchstaben);
+		};
+
+		// Beim Laden alle Animationen im Satz einmal gemeinsam auf Anfang setzen, damit schon das erste Wort
+		// genau mit dem ersten Herzschlag startet, auch wenn das Script einen Moment später lädt.
+		wort.closest('.wechsel')?.getAnimations?.({ subtree: true }).forEach((a) => (a.currentTime = 0));
+		schreibe(woerter[0]);
+
+		wort.addEventListener('animationiteration', (e) => {
+			if (e.target !== wort) return;
 			i = (i + 1) % woerter.length;
-			wort.textContent = woerter[i];
+			schreibe(woerter[i]);
 		});
 	}
 </script>
