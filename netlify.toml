@@ -1,0 +1,8 @@
+# Build Einstellungen für Netlify. Sie gelten für jedes Netlify Projekt, das dieses Repo baut,
+# also auch für Cindys eigenes Konto. Dann muss beim Verbinden nichts von Hand eingetragen werden.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
