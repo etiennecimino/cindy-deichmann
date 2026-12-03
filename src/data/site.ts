@@ -16,7 +16,7 @@ import cover from '../assets/cover.jpg';
 // Fotografen: Name so, wie er unter dem Foto stehen soll, und Link zu ihrer Seite (Wunsch der Fotografen).
 // Ohne Link steht nur der Name da. Links nur eintragen, wenn sie von Cindy oder dem Fotografen selbst kommen.
 const fotografen = {
-	steffi: { name: 'Steffi Jastram photography', link: '' },
+	steffi: { name: 'Steffi Jastram photography', link: 'https://www.steffi-jastram.de/' },
 	benzelot: { name: 'SirBenzelot', link: 'https://sirbenzelot.com' },
 	kubi: { name: 'Kubi photography', link: 'https://www.kubiphotography.com' },
 	ruediger: { name: 'Rüdiger Heins', link: '' },
