@@ -31,7 +31,7 @@ export type Block = string | { hervor: string } | { link: string; ziel: string }
 
 export const site = {
 	// Auf false setzen, sobald alle Inhalte da sind. Dann verschwinden das Entwurfsbanner und alle Platzhalter.
-	entwurf: true,
+	entwurf: false,
 	stand: 'November 2026',
 
 	name: 'Cindy Deichmann',
