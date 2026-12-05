@@ -42,7 +42,7 @@ const k = site.kontakt;
 	}
 	h2 { margin-bottom: 1.75rem; }
 	/* Das Formular läuft beim Scrollen neben Cindys Text mit */
-	.raster > :global(form) { position: sticky; top: 2rem; }
+	.raster > :global(form) { position: sticky; top: calc(var(--kopf, 5rem) + 2rem); }
 	.kopf { max-width: 34em; }
 	.gruss {
 		margin-top: 2rem;

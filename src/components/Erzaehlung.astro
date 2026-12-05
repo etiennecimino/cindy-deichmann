@@ -1,6 +1,6 @@
 ---
 // Ein Abschnitt mit Cindys Text in drei Varianten:
-// 'mitte'   schmale Textspalte, gut lesbar (Fortsetzung des Einstiegs)
+// 'mitte'   schmale Textspalte an derselben linken Kante wie der Hero (Fortsetzung des Einstiegs)
 // 'spalten' Überschrift links, Text rechts (Was mich besonders macht)
 // 'still'   zartes Blush, alles mittig, viel Luft (der ruhige Moment)
 import type { Block } from '../data/site';
@@ -35,8 +35,7 @@ const { id, vorab, titel, bloecke, variante } = Astro.props;
 	.text { max-width: 36em; }
 	.vorab { font-size: 1.15rem; font-style: italic; color: var(--leise); margin-bottom: 0.5rem; }
 
-	/* mitte: eine schmale Spalte, zentriert auf der Seite, Text linksbündig */
-	.mitte .innen { display: flex; justify-content: center; }
+	/* mitte: eine schmale Spalte an der gemeinsamen linken Kante der Seite */
 	.mitte .text { font-size: 1.15rem; }
 
 	/* spalten: Überschrift links (bleibt beim Scrollen stehen), Text rechts */
@@ -46,7 +45,7 @@ const { id, vorab, titel, bloecke, variante } = Astro.props;
 		gap: clamp(2rem, 6vw, 5rem);
 		align-items: start;
 	}
-	.spalten .kopf { position: sticky; top: 2rem; }
+	.spalten .kopf { position: sticky; top: calc(var(--kopf, 5rem) + 2rem); }
 
 	/* still: Blush, alles mittig, ruhige Zeilen */
 	.still { background: var(--nebel); border-top: 0; }

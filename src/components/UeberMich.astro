@@ -51,7 +51,7 @@ const u = site.ueberMich;
 		background: var(--pink);
 	}
 	/* Das Foto läuft beim Scrollen mit, damit neben dem langen Text keine leere Fläche entsteht */
-	.bild { position: sticky; top: 2rem; }
+	.bild { position: sticky; top: calc(var(--kopf, 5rem) + 2rem); }
 	.bild img { width: 100%; border-radius: 3px; }
 	figcaption { margin-top: 0.4rem; font-size: 0.8rem; color: var(--leise); }
 	.gruss {
