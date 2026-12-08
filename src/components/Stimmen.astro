@@ -21,11 +21,16 @@ const zeigen = stimmen.length > 0 || site.entwurf;
 					</figure>
 				))}
 			</div>
-			{site.googleBewertungen ? (
-				<p class="mehr"><a href={site.googleBewertungen} rel="noopener">Alle Bewertungen auf Google</a></p>
-			) : (
-				<div class="mehr"><Platzhalter text="Link zu Cindys Google Bewertungen" /></div>
-			)}
+			<div class="mehr">
+				{site.googleBewertungen ? (
+					<a href={site.googleBewertungen} rel="noopener">Alle Bewertungen auf Google</a>
+				) : (
+					<Platzhalter text="Link zu Cindys Google Bewertungen" />
+				)}
+				{site.googleBewerten && (
+					<a href={site.googleBewerten} class="knopf hell" rel="noopener">Auf Google bewerten</a>
+				)}
+			</div>
 			<p class="herkunft">{site.stimmenHinweis}</p>
 		</div>
 	</section>
@@ -40,6 +45,9 @@ const zeigen = stimmen.length > 0 || site.entwurf;
 	figcaption { margin-top: 0.75rem; display: flex; flex-direction: column; line-height: 1.4; }
 	.name { font-weight: 600; }
 	.rolle { font-size: 0.9rem; color: var(--leise); }
-	.mehr { max-width: 22rem; }
+	/* Link zu allen Bewertungen und Knopf zum Bewerten nebeneinander, am Handy untereinander */
+	.mehr { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+	.mehr .knopf { background: transparent; color: var(--beere); border: 2px solid var(--beere); }
+	.mehr .knopf:hover { background: var(--beere); color: var(--papier); }
 	.herkunft { margin-top: 1rem; max-width: 40em; font-size: 0.85rem; color: var(--leise); }
 </style>

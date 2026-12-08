@@ -277,6 +277,7 @@ export const site = {
 	// Hinweis, woher die Bewertungen stammen und ob sie geprüft werden (§ 5b Abs. 3 UWG). Cindy muss den zweiten Satz bestätigen.
 	stimmenHinweis: 'Auszüge aus Google Bewertungen zu meinem Profil „Deine Rednerin“. Alle stammen von Menschen, die bei einer meiner Trauungen dabei waren.',
 	googleBewertungen: 'https://www.google.com/maps/place/data=!4m2!3m1!1s0x47ac55c3bb3a8293:0x61b6554e021069ad', // Cindys bestehendes Google Profil "Deine Rednerin - Cindy Deichmann"
+	googleBewerten: 'https://g.page/r/Ca1pEAJOVbZhEBM/review', // öffnet bei Google direkt das Fenster zum Bewerten (aus Cindys Profil, „Nach Rezensionen fragen“)
 
 	anfrage: {
 		titel: 'Genug von mir. Jetzt will ich eure Geschichte hören!',
